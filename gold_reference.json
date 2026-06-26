@@ -1,0 +1,1403 @@
+[
+  {
+    "id": "EX01",
+    "classes": {
+      "Project Manager": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "initiateProject", "visibility": "public"},
+          {"name": "terminateProject", "visibility": "public"}
+        ]
+      },
+      "Team": {
+        "attributes": [
+          {"name": "description", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Project": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "startDate", "type": "Date", "visibility": "private"},
+          {"name": "endDate", "type": "Date", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Requirement": {
+        "attributes": [],
+        "methods": [
+          {"name": "publish", "visibility": "public"}
+        ]
+      },
+      "System": {
+        "attributes": [],
+        "methods": [
+          {"name": "deploy", "visibility": "public"}
+        ]
+      },
+      "Work Product": {
+        "attributes": [
+          {"name": "percentComplete", "type": "int", "visibility": "private"},
+          {"name": "description", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "validate", "visibility": "public"}
+        ]
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Project Manager", "target": "Team"},
+      {"type": "association", "source": "Project Manager", "target": "Project"},
+      {"type": "association", "source": "Team", "target": "Project"},
+      {"type": "association", "source": "Project", "target": "Requirement"},
+      {"type": "association", "source": "Project", "target": "System"},
+      {"type": "generalization", "source": "Requirement", "target": "Work Product"},
+      {"type": "generalization", "source": "System", "target": "Work Product"}
+    ]
+  },
+  {
+    "id": "EX02",
+    "classes": {
+      "Internals": {
+        "attributes": [
+          {"name": "teather", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Externals": {
+        "attributes": [
+          {"name": "night_scene", "type": "Boolean", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Scene": {
+        "attributes": [
+          {"name": "code", "type": "String", "visibility": "private"},
+          {"name": "description", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "filmed", "visibility": "public"}
+        ]
+      },
+      "Setup": {
+        "attributes": [
+          {"name": "code", "type": "String", "visibility": "private"},
+          {"name": "photographic_parameters", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Location": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "description", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Takes": {
+        "attributes": [
+          {"name": "natural_number", "type": "int", "visibility": "private"},
+          {"name": "filmed_meters", "type": "Real", "visibility": "private"},
+          {"name": "reel", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "generalization", "source": "Internals", "target": "Scene"},
+      {"type": "generalization", "source": "Externals", "target": "Scene"},
+      {"type": "association", "source": "Scene", "target": "Setup"},
+      {"type": "association", "source": "Externals", "target": "Location"},
+      {"type": "association", "source": "Setup", "target": "Takes"}
+    ]
+  },
+  {
+    "id": "EX03",
+    "classes": {
+      "Header": {
+        "attributes": [
+          {"name": "date", "type": "Date", "visibility": "private"},
+          {"name": "time", "type": "Time", "visibility": "private"},
+          {"name": "pageNumber", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Footer": {
+        "attributes": [
+          {"name": "date", "type": "Date", "visibility": "private"},
+          {"name": "time", "type": "Time", "visibility": "private"},
+          {"name": "pageNumber", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "User": {
+        "attributes": [],
+        "methods": [
+          {"name": "open", "visibility": "public"},
+          {"name": "save", "visibility": "public"},
+          {"name": "print", "visibility": "public"},
+          {"name": "new", "visibility": "public"}
+        ]
+      },
+      "Page": {
+        "attributes": [
+          {"name": "header", "type": "Header", "visibility": "private"},
+          {"name": "body", "type": "Body", "visibility": "private"},
+          {"name": "footer", "type": "Footer", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Document": {
+        "attributes": [
+          {"name": "numberOfPages", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Punctuation": {
+        "attributes": [
+          {"name": "character", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Sentence": {
+        "attributes": [
+          {"name": "words", "type": "List(Word)", "visibility": "private"},
+          {"name": "punctuation", "type": "List(Punctuation)", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Body": {
+        "attributes": [
+          {"name": "sentences", "type": "List(Sentence)", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Word": {
+        "attributes": [
+          {"name": "letter", "type": "String", "visibility": "private"},
+          {"name": "digits", "type": "String", "visibility": "private"},
+          {"name": "special character", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Table": {
+        "attributes": [
+          {"name": "rows", "type": "int", "visibility": "private"},
+          {"name": "columns", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Picture": {
+        "attributes": [
+          {"name": "imageType", "type": "String", "visibility": "private"},
+          {"name": "imageSize", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Cell": {
+        "attributes": [
+          {"name": "text", "type": "String", "visibility": "private"},
+          {"name": "picture", "type": "Picture", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "composition", "source": "Header", "target": "Page"},
+      {"type": "composition", "source": "Footer", "target": "Page"},
+      {"type": "composition", "source": "Page", "target": "Document"},
+      {"type": "association", "source": "User", "target": "Document"},
+      {"type": "aggregation", "source": "Punctuation", "target": "Sentence"},
+      {"type": "aggregation", "source": "Sentence", "target": "Body"},
+      {"type": "aggregation", "source": "Word", "target": "Sentence"},
+      {"type": "composition", "source": "Body", "target": "Page"},
+      {"type": "aggregation", "source": "Table", "target": "Body"},
+      {"type": "aggregation", "source": "Picture", "target": "Body"},
+      {"type": "composition", "source": "Cell", "target": "Table"},
+      {"type": "aggregation", "source": "Picture", "target": "Cell"}
+    ]
+  },
+  {
+    "id": "EX04",
+    "classes": {
+      "Receptionist": {
+        "attributes": [],
+        "methods": [
+          {"name": "enterinfopatient", "visibility": "public"},
+          {"name": "scheduleappointment", "visibility": "public"}
+        ]
+      },
+      "Patient": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "gender", "type": "String", "visibility": "private"},
+          {"name": "birthdate", "type": "String", "visibility": "private"},
+          {"name": "lastvisitdate", "type": "Date", "visibility": "private"},
+          {"name": "allergies", "type": "String", "visibility": "private"},
+          {"name": "notes", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Family": {
+        "attributes": [
+          {"name": "nameofamilyhead", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "telephone", "type": "String", "visibility": "private"},
+          {"name": "insurancecarrier", "type": "String", "visibility": "private"},
+          {"name": "policynumber", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Appointment": {
+        "attributes": [
+          {"name": "date", "type": "Date", "visibility": "private"},
+          {"name": "time", "type": "Time", "visibility": "private"},
+          {"name": "reason", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Nurse": {
+        "attributes": [
+          {"name": "memberName", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "checkvisit", "visibility": "public"},
+          {"name": "prescribemedication", "visibility": "public"},
+          {"name": "printouthistory", "visibility": "public"}
+        ]
+      },
+      "Prescription": {
+        "attributes": [
+          {"name": "date", "type": "Date", "visibility": "private"},
+          {"name": "medication", "type": "String", "visibility": "private"},
+          {"name": "dosage", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Doctor": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "specialty", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "telephone", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "viewpatienthistory", "visibility": "public"},
+          {"name": "entertreatmentinformation", "visibility": "public"},
+          {"name": "prescribemedication", "visibility": "public"},
+          {"name": "seepatient", "visibility": "public"}
+        ]
+      },
+      "Visit": {
+        "attributes": [
+          {"name": "date", "type": "Date", "visibility": "private"},
+          {"name": "reason", "type": "String", "visibility": "private"},
+          {"name": "diagnosisnotes", "type": "String", "visibility": "private"},
+          {"name": "treatmentnotes", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Receptionist", "target": "Patient"},
+      {"type": "association", "source": "Receptionist", "target": "Appointment"},
+      {"type": "association", "source": "Patient", "target": "Appointment"},
+      {"type": "association", "source": "Patient", "target": "Family"},
+      {"type": "association", "source": "Patient", "target": "Visit"},
+      {"type": "association", "source": "Doctor", "target": "Family"},
+      {"type": "association", "source": "Doctor", "target": "Visit"},
+      {"type": "association", "source": "Nurse", "target": "Visit"},
+      {"type": "association", "source": "Prescription", "target": "Visit"}
+    ]
+  },
+  {
+    "id": "EX05",
+    "classes": {
+      "User": {
+        "attributes": [
+          {"name": "firstname", "type": "string", "visibility": "private"},
+          {"name": "lastname", "type": "string", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Subscriber": {
+        "attributes": [
+          {"name": "telephone", "type": "string", "visibility": "private"},
+          {"name": "address", "type": "string", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Movie-Shop": {
+        "attributes": [],
+        "methods": [
+          {"name": "listMovies", "visibility": "public"},
+          {"name": "order", "visibility": "public"},
+          {"name": "subscribe", "visibility": "public"}
+        ]
+      },
+      "Card": {
+        "attributes": [
+          {"name": "credit", "type": "float", "visibility": "private"},
+          {"name": "code", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Movie": {
+        "attributes": [
+          {"name": "name", "type": "string", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Order": {
+        "attributes": [
+          {"name": "date", "type": "date", "visibility": "private"},
+          {"name": "user", "type": "User", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Movie-Buy": {
+        "attributes": [
+          {"name": "state{present, to order}", "type": "boolean", "visibility": "private"},
+          {"name": "sellingprice", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Movie-Rent": {
+        "attributes": [
+          {"name": "state{in,out}", "type": "boolean", "visibility": "private"},
+          {"name": "date", "type": "date", "visibility": "private"},
+          {"name": "rentingprice", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "generalization", "source": "Subscriber", "target": "User"},
+      {"type": "generalization", "source": "Movie-Buy", "target": "Movie"},
+      {"type": "generalization", "source": "Movie-Rent", "target": "Movie"},
+      {"type": "association", "source": "User", "target": "Movie-Shop"},
+      {"type": "association", "source": "Subscriber", "target": "Card"},
+      {"type": "association", "source": "Movie-Shop", "target": "Card"},
+      {"type": "association", "source": "Movie-Shop", "target": "Order"},
+      {"type": "aggregation", "source": "Movie", "target": "Movie-Shop"},
+      {"type": "association", "source": "Order", "target": "Movie-Buy"},
+      {"type": "association", "source": "Order", "target": "Movie-Rent"},
+      {"type": "association", "source": "Subscriber", "target": "Movie-Rent"}
+    ]
+  },
+  {
+    "id": "EX06",
+    "classes": {
+      "Airline": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Aircraft": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"},
+          {"name": "workingstate", "type": "Boolean", "visibility": "private"},
+          {"name": "landed", "type": "Boolean", "visibility": "private"},
+          {"name": "type", "type": "TypeofAircraft", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Flight": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"},
+          {"name": "departureairport", "type": "Airport", "visibility": "private"},
+          {"name": "arrivalairport", "type": "Airport", "visibility": "private"},
+          {"name": "departuretime", "type": "Time", "visibility": "private"},
+          {"name": "arrivaltime", "type": "Time", "visibility": "private"},
+          {"name": "pilot", "type": "Pilot", "visibility": "private"},
+          {"name": "copilot", "type": "Pilot", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Airport": {
+        "attributes": [
+          {"name": "identifier", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "TypeofAircraft": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "captain", "type": "Pilot", "visibility": "private"},
+          {"name": "co-pilot", "type": "Pilot", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Pilot": {
+        "attributes": [
+          {"name": "name", "type": "int", "visibility": "private"},
+          {"name": "experiencelevel", "type": "int", "visibility": "private"},
+          {"name": "role", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Aircraft", "target": "Airline"},
+      {"type": "association", "source": "Flight", "target": "Airline"},
+      {"type": "association", "source": "Flight", "target": "Aircraft"},
+      {"type": "generalization", "source": "Aircraft", "target": "TypeofAircraft"},
+      {"type": "association", "source": "Flight", "target": "Airport"},
+      {"type": "association", "source": "Pilot", "target": "TypeofAircraft"},
+      {"type": "association", "source": "Pilot", "target": "Flight"}
+    ]
+  },
+  {
+    "id": "EX07",
+    "classes": {
+      "Customer": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Account": {
+        "attributes": [
+          {"name": "balance", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Savings": {
+        "attributes": [
+          {"name": "interestrate", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Investments": {
+        "attributes": [],
+        "methods": []
+      },
+      "Stock Order": {
+        "attributes": [
+          {"name": "commision", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Stock": {
+        "attributes": [
+          {"name": "quantity", "type": "int", "visibility": "private"},
+          {"name": "price", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Customer", "target": "Account"},
+      {"type": "generalization", "source": "Savings", "target": "Account"},
+      {"type": "generalization", "source": "Investments", "target": "Account"},
+      {"type": "association", "source": "Stock Order", "target": "Stock"},
+      {"type": "association", "source": "Investments", "target": "Stock"}
+    ]
+  },
+  {
+    "id": "EX08",
+    "classes": {
+      "Owner": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "phonenumber", "type": "String", "visibility": "private"},
+          {"name": "id", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Physician": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "phonenumber", "type": "String", "visibility": "private"},
+          {"name": "id", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Animal": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "id", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Appointment": {
+        "attributes": [
+          {"name": "startdate", "type": "Date", "visibility": "private"},
+          {"name": "starttime", "type": "Time", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Breed": {
+        "attributes": [
+          {"name": "type", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Medical Condition": {
+        "attributes": [
+          {"name": "commonname", "type": "String", "visibility": "private"},
+          {"name": "scientificname", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Animal", "target": "Owner"},
+      {"type": "association", "source": "Appointment", "target": "Owner"},
+      {"type": "association", "source": "Appointment", "target": "Animal"},
+      {"type": "association", "source": "Animal", "target": "Breed"},
+      {"type": "association", "source": "Breed", "target": "Medical Condition"},
+      {"type": "association", "source": "Appointment", "target": "Medical Condition"},
+      {"type": "association", "source": "Appointment", "target": "Physician"}
+    ]
+  },
+  {
+    "id": "EX09",
+    "classes": {
+      "Employee": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Assembly Service": {
+        "attributes": [
+          {"name": "kmscar", "type": "int", "visibility": "private"},
+          {"name": "workhours", "type": "String", "visibility": "private"},
+          {"name": "admissiondate", "type": "Date", "visibility": "private"},
+          {"name": "finishdate", "type": "Date", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Part / Accessory": {
+        "attributes": [
+          {"name": "category", "type": "String", "visibility": "private"},
+          {"name": "serialnumber", "type": "int", "visibility": "private"},
+          {"name": "price", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Car": {
+        "attributes": [
+          {"name": "plate", "type": "String", "visibility": "private"},
+          {"name": "make", "type": "String", "visibility": "private"},
+          {"name": "model", "type": "String", "visibility": "private"},
+          {"name": "color", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Owner": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "phone", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Employee", "target": "Assembly Service"},
+      {"type": "association", "source": "Assembly Service", "target": "Part / Accessory"},
+      {"type": "association", "source": "Assembly Service", "target": "Car"},
+      {"type": "association", "source": "Part / Accessory", "target": "Car"},
+      {"type": "association", "source": "Car", "target": "Owner"}
+    ]
+  },
+  {
+    "id": "EX10",
+    "classes": {
+      "Ingredient": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "measuringunits", "type": "String", "visibility": "private"},
+          {"name": "quantity", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Dish": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "id", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Meal": {
+        "attributes": [
+          {"name": "date", "type": "Date", "visibility": "private"},
+          {"name": "starttime", "type": "Time", "visibility": "private"},
+          {"name": "endtime", "type": "Time", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Table": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "nofpeople", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Client": {
+        "attributes": [
+          {"name": "taxid", "type": "int", "visibility": "private"},
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Waiter": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "phonenumber", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Ingredient", "target": "Dish"},
+      {"type": "association", "source": "Dish", "target": "Meal"},
+      {"type": "association", "source": "Table", "target": "Meal"},
+      {"type": "association", "source": "Client", "target": "Meal"},
+      {"type": "association", "source": "Waiter", "target": "Meal"}
+    ]
+  },
+  {
+    "id": "EX11",
+    "classes": {
+      "Customer": {
+        "attributes": [
+          {"name": "Vat", "type": "int", "visibility": "private"},
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "phone", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "login", "visibility": "public"},
+          {"name": "selectrecipient", "visibility": "public"},
+          {"name": "enterweight", "visibility": "public"},
+          {"name": "selectdelivery", "visibility": "public"}
+        ]
+      },
+      "Package": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "weight", "type": "float", "visibility": "private"},
+          {"name": "urgent", "type": "Boolean", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Delivery Center": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Courier": {
+        "attributes": [
+          {"name": "Vat", "type": "int", "visibility": "private"},
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "phone", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Customer", "target": "Customer"},
+      {"type": "association", "source": "Customer", "target": "Package"},
+      {"type": "association", "source": "Customer", "target": "Delivery Center"},
+      {"type": "association", "source": "Package", "target": "Delivery Center"},
+      {"type": "association", "source": "Delivery Center", "target": "Courier"},
+      {"type": "association", "source": "Package", "target": "Courier"}
+    ]
+  },
+  {
+    "id": "EX12",
+    "classes": {
+      "Store": {
+        "attributes": [
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "Fax", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Furniture Line": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Piece of Furniture": {
+        "attributes": [
+          {"name": "type", "type": "String", "visibility": "private"},
+          {"name": "reference", "type": "String", "visibility": "private"},
+          {"name": "price", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Order": {
+        "attributes": [
+          {"name": "number", "type": "int", "visibility": "private"},
+          {"name": "date", "type": "Date", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Component": {
+        "attributes": [
+          {"name": "numericalcode", "type": "int", "visibility": "private"},
+          {"name": "price", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Component Type": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Piece of Furniture", "target": "Store"},
+      {"type": "association", "source": "Order", "target": "Store"},
+      {"type": "association", "source": "Piece of Furniture", "target": "Furniture Line"},
+      {"type": "association", "source": "Order", "target": "Piece of Furniture"},
+      {"type": "association", "source": "Component", "target": "Piece of Furniture"},
+      {"type": "association", "source": "Component", "target": "Component Type"}
+    ]
+  },
+  {
+    "id": "EX13",
+    "classes": {
+      "Machine": {
+        "attributes": [
+          {"name": "serialnumber", "type": "int", "visibility": "private"},
+          {"name": "make", "type": "String", "visibility": "private"},
+          {"name": "model", "type": "String", "visibility": "private"},
+          {"name": "purchasedate", "type": "Date", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Worker": {
+        "attributes": [
+          {"name": "firstname", "type": "String", "visibility": "private"},
+          {"name": "lastname", "type": "String", "visibility": "private"},
+          {"name": "birth_date", "type": "Date", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Skill": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Product Type": {
+        "attributes": [
+          {"name": "material", "type": "String", "visibility": "private"},
+          {"name": "weight", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Product": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Client": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "phone", "type": "String", "visibility": "private"},
+          {"name": "contact_person", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Order": {
+        "attributes": [
+          {"name": "number", "type": "int", "visibility": "private"},
+          {"name": "date", "type": "Date", "visibility": "private"},
+          {"name": "expected_delivery_date", "type": "Date", "visibility": "private"},
+          {"name": "actual_delivery_date", "type": "Date", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Machine", "target": "Worker"},
+      {"type": "association", "source": "Worker", "target": "Skill"},
+      {"type": "association", "source": "Machine", "target": "Product Type"},
+      {"type": "association", "source": "Product Type", "target": "Product"},
+      {"type": "association", "source": "Client", "target": "Order"},
+      {"type": "association", "source": "Order", "target": "Product"}
+    ]
+  },
+  {
+    "id": "EX14",
+    "classes": {
+      "Client": {
+        "attributes": [
+          {"name": "NIN", "type": "String", "visibility": "private"},
+          {"name": "TIN", "type": "String", "visibility": "private"},
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "reserveabike", "visibility": "public"}
+        ]
+      },
+      "Bycicle": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Bycicle Model": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "nofgears", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Reservation": {
+        "attributes": [
+          {"name": "pickup_day", "type": "Date", "visibility": "private"},
+          {"name": "return_date", "type": "Date", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Store": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Type": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Road": {
+        "attributes": [],
+        "methods": []
+      },
+      "Mountain": {
+        "attributes": [],
+        "methods": []
+      },
+      "BMX": {
+        "attributes": [],
+        "methods": []
+      },
+      "Hybrid": {
+        "attributes": [],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "association", "source": "Client", "target": "Reservation"},
+      {"type": "association", "source": "Bycicle", "target": "Reservation"},
+      {"type": "association", "source": "Reservation", "target": "Store"},
+      {"type": "association", "source": "Bycicle", "target": "Store"},
+      {"type": "association", "source": "Bycicle", "target": "Bycicle Model"},
+      {"type": "association", "source": "Reservation", "target": "Bycicle Model"},
+      {"type": "association", "source": "Bycicle Model", "target": "Type"},
+      {"type": "generalization", "source": "Road", "target": "Type"},
+      {"type": "generalization", "source": "Mountain", "target": "Type"},
+      {"type": "generalization", "source": "BMX", "target": "Type"},
+      {"type": "generalization", "source": "Hybrid", "target": "Type"}
+    ]
+  },
+  {
+    "id": "EX15",
+    "classes": {
+      "Barrier": {
+        "attributes": [],
+        "methods": [
+          {"name": "rise", "visibility": "public"}
+        ]
+      },
+      "Card Reader": {
+        "attributes": [],
+        "methods": [
+          {"name": "insertcard", "visibility": "public"},
+          {"name": "verifycardnumber", "visibility": "public"},
+          {"name": "showsuccessmessage", "visibility": "public"},
+          {"name": "showfailmessage", "visibility": "public"},
+          {"name": "sendsignal", "visibility": "public"},
+          {"name": "ejectcard", "visibility": "public"}
+        ]
+      },
+      "Car Park": {
+        "attributes": [
+          {"name": "numberofspaces", "type": "int", "visibility": "private"},
+          {"name": "numberfreespaces", "type": "int", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "carisleaving", "visibility": "public"}
+        ]
+      },
+      "Sign": {
+        "attributes": [
+          {"name": "isfull", "type": "Boolean", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "switch", "visibility": "public"}
+        ]
+      },
+      "Card": {
+        "attributes": [
+          {"name": "number", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Identity Card": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "department", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "issue", "visibility": "public"}
+        ]
+      },
+      "Guest Card": {
+        "attributes": [
+          {"name": "currentdate", "type": "Date", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "sent", "visibility": "public"},
+          {"name": "collected", "visibility": "public"},
+          {"name": "return", "visibility": "public"}
+        ]
+      },
+      "Reception": {
+        "attributes": [],
+        "methods": [
+          {"name": "givecard", "visibility": "public"},
+          {"name": "takecard", "visibility": "public"}
+        ]
+      }
+    },
+    "relationships": [
+      {"type": "composition", "source": "Barrier", "target": "Car Park"},
+      {"type": "composition", "source": "Card Reader", "target": "Car Park"},
+      {"type": "composition", "source": "Sign", "target": "Car Park"},
+      {"type": "generalization", "source": "Identity Card", "target": "Card"},
+      {"type": "generalization", "source": "Guest Card", "target": "Card"},
+      {"type": "association", "source": "Card Reader", "target": "Card"},
+      {"type": "association", "source": "Guest Card", "target": "Reception"}
+    ]
+  },
+  {
+    "id": "EX16",
+    "classes": {
+      "Subdivision": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Branch": {
+        "attributes": [
+          {"name": "address", "type": "String", "visibility": "private"},
+          {"name": "number", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Division": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Employee": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "role", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Manager": {
+        "attributes": [],
+        "methods": []
+      },
+      "Client": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "openaccount", "visibility": "public"},
+          {"name": "closeaccount", "visibility": "public"}
+        ]
+      },
+      "Account": {
+        "attributes": [
+          {"name": "number", "type": "int", "visibility": "private"},
+          {"name": "balance", "type": "float", "visibility": "private"},
+          {"name": "creditlimit", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "AccountType": {
+        "attributes": [
+          {"name": "interestrate", "type": "float", "visibility": "private"},
+          {"name": "monthlyfee", "type": "float", "visibility": "private"},
+          {"name": "checksallowed", "type": "Boolean", "visibility": "private"},
+          {"name": "insuranceAvailable", "type": "Boolean", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Credit Card": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "number", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Credit Card Account": {
+        "attributes": [
+          {"name": "expirydate", "type": "Date", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Checking Account": {
+        "attributes": [],
+        "methods": []
+      },
+      "MortgageAccount": {
+        "attributes": [
+          {"name": "collateralProperty", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Joint Account": {
+        "attributes": [
+          {"name": "secondclient", "type": "Client", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "generalization", "source": "Branch", "target": "Subdivision"},
+      {"type": "composition", "source": "Subdivision", "target": "Division"},
+      {"type": "aggregation", "source": "Employee", "target": "Division"},
+      {"type": "generalization", "source": "Manager", "target": "Employee"},
+      {"type": "aggregation", "source": "Manager", "target": "Division"},
+      {"type": "association", "source": "Employee", "target": "Client"},
+      {"type": "association", "source": "Branch", "target": "Client"},
+      {"type": "composition", "source": "Account", "target": "Client"},
+      {"type": "association", "source": "Account", "target": "AccountType"},
+      {"type": "generalization", "source": "Credit Card Account", "target": "Account"},
+      {"type": "generalization", "source": "Checking Account", "target": "Account"},
+      {"type": "generalization", "source": "MortgageAccount", "target": "Account"},
+      {"type": "generalization", "source": "Joint Account", "target": "Account"},
+      {"type": "association", "source": "Joint Account", "target": "Client"},
+      {"type": "composition", "source": "Credit Card", "target": "Credit Card Account"}
+    ]
+  },
+  {
+    "id": "EX17",
+    "classes": {
+      "Contract": {
+        "attributes": [],
+        "methods": [
+          {"name": "getCharges", "visibility": "public"},
+          {"name": "getBalance", "visibility": "public"},
+          {"name": "setBalance", "visibility": "public"}
+        ]
+      },
+      "Basic_Contract": {
+        "attributes": [
+          {"name": "number", "type": "int", "visibility": "private"},
+          {"name": "balance", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Client": {
+        "attributes": [
+          {"name": "name", "type": "String", "visibility": "private"},
+          {"name": "phone", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Option": {
+        "attributes": [
+          {"name": "monthly_charge", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Data": {
+        "attributes": [
+          {"name": "MB", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "SMS": {
+        "attributes": [
+          {"name": "quantity", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Minute": {
+        "attributes": [
+          {"name": "quantity", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Double_Transfer": {
+        "attributes": [],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "generalization", "source": "Basic_Contract", "target": "Contract"},
+      {"type": "association", "source": "Contract", "target": "Client"},
+      {"type": "association", "source": "Contract", "target": "Option"},
+      {"type": "generalization", "source": "Data", "target": "Option"},
+      {"type": "generalization", "source": "SMS", "target": "Option"},
+      {"type": "generalization", "source": "Minute", "target": "Option"},
+      {"type": "generalization", "source": "Double_Transfer", "target": "Option"}
+    ]
+  },
+  {
+    "id": "EX18",
+    "classes": {
+      "Adult": {
+        "attributes": [
+          {"name": "idcard", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "UnderAged": {
+        "attributes": [
+          {"name": "studentcard", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "User": {
+        "attributes": [
+          {"name": "firstname", "type": "String", "visibility": "private"},
+          {"name": "lastname", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "borrow", "visibility": "public"},
+          {"name": "return", "visibility": "public"}
+        ]
+      },
+      "History": {
+        "attributes": [
+          {"name": "Books", "type": "List<Book>", "visibility": "private"},
+          {"name": "date", "type": "List<date>", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Book": {
+        "attributes": [
+          {"name": "title", "type": "String", "visibility": "private"},
+          {"name": "author", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Library": {
+        "attributes": [
+          {"name": "Books", "type": "list<Book>", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "generalization", "source": "Adult", "target": "User"},
+      {"type": "generalization", "source": "UnderAged", "target": "User"},
+      {"type": "composition", "source": "History", "target": "User"},
+      {"type": "aggregation", "source": "Book", "target": "History"},
+      {"type": "aggregation", "source": "Book", "target": "Library"},
+      {"type": "association", "source": "User", "target": "Book"}
+    ]
+  },
+  {
+    "id": "EX19",
+    "classes": {
+      "User": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "FirstName", "type": "String", "visibility": "private"},
+          {"name": "LastName", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "login", "visibility": "public"},
+          {"name": "logout", "visibility": "public"}
+        ]
+      },
+      "Doctor": {
+        "attributes": [
+          {"name": "Field", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "Apply", "visibility": "public"},
+          {"name": "CreateSchedule", "visibility": "public"},
+          {"name": "CheckOfficeAvailability", "visibility": "public"}
+        ]
+      },
+      "Patient": {
+        "attributes": [
+          {"name": "Age", "type": "int", "visibility": "private"},
+          {"name": "Address", "type": "String", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "SeeExistingDoctors", "visibility": "public"},
+          {"name": "SeeSchedules", "visibility": "public"},
+          {"name": "CreateAppointment", "visibility": "public"}
+        ]
+      },
+      "Office": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "Name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Schedule": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "StartDate", "type": "Date", "visibility": "private"},
+          {"name": "EndDate", "type": "Date", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Appointment": {
+        "attributes": [
+          {"name": "id", "type": "int", "visibility": "private"},
+          {"name": "Duration", "type": "int", "visibility": "private"},
+          {"name": "StartDate", "type": "Date", "visibility": "private"},
+          {"name": "EndDate", "type": "Date", "visibility": "private"}
+        ],
+        "methods": [
+          {"name": "SendEmail", "visibility": "public"}
+        ]
+      },
+      "BloodTest": {
+        "attributes": [],
+        "methods": []
+      },
+      "Consultation": {
+        "attributes": [],
+        "methods": []
+      },
+      "Surgery": {
+        "attributes": [],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "generalization", "source": "Doctor", "target": "User"},
+      {"type": "generalization", "source": "Patient", "target": "User"},
+      {"type": "association", "source": "Doctor", "target": "Patient"},
+      {"type": "association", "source": "Doctor", "target": "Office"},
+      {"type": "aggregation", "source": "Doctor", "target": "Schedule"},
+      {"type": "aggregation", "source": "Office", "target": "Schedule"},
+      {"type": "aggregation", "source": "Schedule", "target": "Appointment"},
+      {"type": "aggregation", "source": "Patient", "target": "Appointment"},
+      {"type": "generalization", "source": "BloodTest", "target": "Appointment"},
+      {"type": "generalization", "source": "Consultation", "target": "Appointment"},
+      {"type": "generalization", "source": "Surgery", "target": "Appointment"}
+    ]
+  },
+  {
+    "id": "EX20",
+    "classes": {
+      "Order_Status": {
+        "attributes": [
+          {"name": "STATUS", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Product": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"},
+          {"name": "name", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Payment": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"},
+          {"name": "amount", "type": "float", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Order": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"},
+          {"name": "status", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Line Item": {
+        "attributes": [
+          {"name": "price", "type": "float", "visibility": "private"},
+          {"name": "quantity", "type": "int", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Customer": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"},
+          {"name": "phone", "type": "String", "visibility": "private"},
+          {"name": "email", "type": "String", "visibility": "private"},
+          {"name": "address", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Account": {
+        "attributes": [
+          {"name": "id", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "Shopping_Cart": {
+        "attributes": [],
+        "methods": []
+      },
+      "Web_User": {
+        "attributes": [
+          {"name": "loginname", "type": "String", "visibility": "private"},
+          {"name": "state", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      },
+      "User_state": {
+        "attributes": [
+          {"name": "STATE", "type": "String", "visibility": "private"}
+        ],
+        "methods": []
+      }
+    },
+    "relationships": [
+      {"type": "dependency", "source": "Order_Status", "target": "Order"},
+      {"type": "dependency", "source": "User_state", "target": "Web_User"},
+      {"type": "association", "source": "Product", "target": "Line Item"},
+      {"type": "association", "source": "Order", "target": "Line Item"},
+      {"type": "composition", "source": "Order", "target": "Account"},
+      {"type": "association", "source": "Payment", "target": "Account"},
+      {"type": "composition", "source": "Customer", "target": "Account"},
+      {"type": "association", "source": "Customer", "target": "Web_User"},
+      {"type": "association", "source": "Web_User", "target": "Shopping_Cart"},
+      {"type": "composition", "source": "Shopping_Cart", "target": "Account"},
+      {"type": "association", "source": "Shopping_Cart", "target": "Line Item"}
+    ]
+  }
+]

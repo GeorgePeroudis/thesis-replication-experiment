@@ -1,0 +1,5 @@
+model,n_runs,soft_overall_F1_mean,soft_overall_F1_std,strict_overall_F1_mean,strict_overall_F1_std,soft_distance_total_mean,soft_distance_total_std,strict_distance_total_mean,strict_distance_total_std,soft_relationships_F1_mean,soft_relationships_F1_std,strict_relationships_F1_mean,strict_relationships_F1_std,overgeneration_rate_mean,overgeneration_rate_std,misclassification_rate_mean,misclassification_rate_std,completeness_ratio_mean,completeness_ratio_std
+claude-sonnet-4-6,39,0.6034,0.1801,0.4327,0.1704,10.3971,3.411,12.056,3.2827,0.6881,0.2056,0.5593,0.2397,0.4278,0.1839,0.2021,0.2321,0.6539,0.1954
+deepseek-v4-flash,37,0.5529,0.1985,0.4256,0.1676,10.3028,3.0404,11.3513,2.9745,0.6726,0.2427,0.5971,0.2724,0.3951,0.1886,0.1387,0.231,0.5366,0.2255
+gemini-3.5-flash,40,0.6444,0.1805,0.478,0.1609,9.5006,2.6689,10.9336,2.593,0.7286,0.2237,0.6153,0.2656,0.3208,0.1719,0.1877,0.2539,0.6314,0.2075
+gpt-5.5,40,0.5913,0.1717,0.4083,0.1469,10.1918,2.522,11.5766,2.4717,0.6615,0.226,0.5375,0.2393,0.3811,0.1685,0.1946,0.2126,0.5915,0.208

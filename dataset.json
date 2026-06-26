@@ -1,0 +1,5334 @@
+[
+  {
+    "id": "EX01",
+    "title": "Project Management System",
+    "text": "A project manager uses the project management system to manage a project. The project manager leads a team to execute the project within the project's start and end dates. Once a project is created in the project management system, a manager may initiate and later terminate the project due to its completion or for some other reason. As input, a project uses requirements. As output, a project produces a system (or part of a system). The requirements and system are work products: things that are created, used, updated, and elaborated on throughout a project. Every work product has a description, is of some percent complete throughout the effort, and may be validated. However, validation is dependent on the type of work product. For example, the requirements are validated with users in workshops, and the system is validated by being tested against the requirements. Furthermore, requirements may be published using various types of media, including on an intranet or in paper form; and systems may be deployed onto specific platforms.",
+    "difficulty": 2,
+    "difficulty_label": "Easy",
+    "difficulty_avg_ed": 2.333,
+    "gold_counts": {
+      "classes": 6,
+      "attributes_plus_operations": 17,
+      "associations": 7
+    },
+    "gold_standard": {
+      "classes": {
+        "Project Manager": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "initiateProject",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "terminateProject",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Team": {
+          "attributes": [
+            {
+              "name": "description",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Project": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "startDate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "endDate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": []
+        },
+        "Requirement": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "publish",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "System": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "deploy",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Work Product": {
+          "attributes": [
+            {
+              "name": "percentComplete",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "description",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "validate",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Project Manager",
+          "target": "Team",
+          "endpoints": [
+            "Project Manager",
+            "Team"
+          ],
+          "raw": "association(Project Manager - Team)"
+        },
+        {
+          "type": "association",
+          "source": "Project Manager",
+          "target": "Project",
+          "endpoints": [
+            "Project Manager",
+            "Project"
+          ],
+          "raw": "association(Project Manager - Project)"
+        },
+        {
+          "type": "association",
+          "source": "Team",
+          "target": "Project",
+          "endpoints": [
+            "Team",
+            "Project"
+          ],
+          "raw": "association(Team - Project)"
+        },
+        {
+          "type": "association",
+          "source": "Project",
+          "target": "Requirement",
+          "endpoints": [
+            "Project",
+            "Requirement"
+          ],
+          "raw": "association(Project - Requirement)"
+        },
+        {
+          "type": "association",
+          "source": "Project",
+          "target": "System",
+          "endpoints": [
+            "Project",
+            "System"
+          ],
+          "raw": "association(Project - System)"
+        },
+        {
+          "type": "generalization",
+          "source": "Requirement",
+          "target": "Work Product",
+          "endpoints": [
+            "Requirement",
+            "Work Product"
+          ],
+          "raw": "generalization(Requirement - Work Product)"
+        },
+        {
+          "type": "generalization",
+          "source": "System",
+          "target": "Work Product",
+          "endpoints": [
+            "System",
+            "Work Product"
+          ],
+          "raw": "generalization(System - Work Product)"
+        }
+      ],
+      "n_classes": 6,
+      "n_attributes": 7,
+      "n_methods": 5,
+      "n_relationships": 7
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX02",
+    "title": "Hollywood Approach",
+    "text": "We are interested in building a software application to manage filmed scenes for realizing a movie, by following the so-called “Hollywood Approach”. Every scene is identified by a code (a string) and it is described by a text in natural language. Every scene is filmed from different positions (at least one), each of this is called a setup. Every setup is characterized by a code (a string) and a text in natural language where the photographic parameters are noted (e.g., aperture, exposure, focal length, filters, etc.). Note that a setup is related to a single scene. For every setup, several takes may be filmed (at least one). Every take is characterized by a (positive) natural number, a real number representing the number of meters of film that have been used for shooting the take, and the code (a string) of the reel where the film is stored. Note that a take is associated to a single setup. Scenes are divided into internals that are filmed in a theater, and externals that are filmed in a location and can either be “day scene” or “night scene”. Locations are characterized by a code (a string) and the address of the location, and a text describing them in natural language.",
+    "difficulty": 1,
+    "difficulty_label": "Very Easy",
+    "difficulty_avg_ed": 1.333,
+    "gold_counts": {
+      "classes": 6,
+      "attributes_plus_operations": 35,
+      "associations": 5
+    },
+    "gold_standard": {
+      "classes": {
+        "Internals": {
+          "attributes": [
+            {
+              "name": "teather",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Externals": {
+          "attributes": [
+            {
+              "name": "night_scene",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Boolean"
+            }
+          ],
+          "methods": []
+        },
+        "Scene": {
+          "attributes": [
+            {
+              "name": "code",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "description",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "filmed",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Setup": {
+          "attributes": [
+            {
+              "name": "code",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "photographic_parameters",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Location": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "description",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Takes": {
+          "attributes": [
+            {
+              "name": "natural_number",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "filmed_meters",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Real"
+            },
+            {
+              "name": "reel",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "generalization",
+          "source": "Internals",
+          "target": "Scene",
+          "endpoints": [
+            "Internals",
+            "Scene"
+          ],
+          "raw": "generalization(Internals - Scene)"
+        },
+        {
+          "type": "generalization",
+          "source": "Externals",
+          "target": "Scene",
+          "endpoints": [
+            "Externals",
+            "Scene"
+          ],
+          "raw": "generalization(Externals - Scene)"
+        },
+        {
+          "type": "association",
+          "source": "Scene",
+          "target": "Setup",
+          "endpoints": [
+            "Scene",
+            "Setup"
+          ],
+          "raw": "association(Scene - Setup)"
+        },
+        {
+          "type": "association",
+          "source": "Externals",
+          "target": "Location",
+          "endpoints": [
+            "Externals",
+            "Location"
+          ],
+          "raw": "association(Externals - Location)"
+        },
+        {
+          "type": "association",
+          "source": "Setup",
+          "target": "Takes",
+          "endpoints": [
+            "Setup",
+            "Takes"
+          ],
+          "raw": "association(Setup - Takes)"
+        }
+      ],
+      "n_classes": 6,
+      "n_attributes": 12,
+      "n_methods": 1,
+      "n_relationships": 5
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX03",
+    "title": "Word Processor",
+    "text": "A user can open a new or existing document. Text is entered through a keyboard. A document is made up of several pages and each page is made up of a header, body and footer. Date, time and page number may be added to header or footer. Document body is made up of sentences, which are themselves made up of words and punctuation characters. Words are made up of letters, digits and/or special characters. Pictures and tables may be inserted into the document body. Tables are made up of rows and columns and every cell in a table can contain both text and pictures. Users can save or print documents.",
+    "difficulty": 5,
+    "difficulty_label": "Very Hard",
+    "difficulty_avg_ed": 4.667,
+    "gold_counts": {
+      "classes": 7,
+      "attributes_plus_operations": 12,
+      "associations": 8
+    },
+    "gold_standard": {
+      "classes": {
+        "Header": {
+          "attributes": [
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "time",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Time"
+            },
+            {
+              "name": "pageNumber",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Footer": {
+          "attributes": [
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "time",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Time"
+            },
+            {
+              "name": "pageNumber",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "User": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "open",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "save",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "print",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "new",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Page": {
+          "attributes": [
+            {
+              "name": "header",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Header"
+            },
+            {
+              "name": "body",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Body"
+            },
+            {
+              "name": "footer",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Footer"
+            }
+          ],
+          "methods": []
+        },
+        "Document": {
+          "attributes": [
+            {
+              "name": "numberOfPages",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Punctuation": {
+          "attributes": [
+            {
+              "name": "character",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Sentence": {
+          "attributes": [
+            {
+              "name": "words",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "List(Word)"
+            },
+            {
+              "name": "punctuation",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "List(Punctuation)"
+            }
+          ],
+          "methods": []
+        },
+        "Body": {
+          "attributes": [
+            {
+              "name": "sentences",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "List(Sentence)"
+            }
+          ],
+          "methods": []
+        },
+        "Word": {
+          "attributes": [
+            {
+              "name": "letter",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "digits",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "special character",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Table": {
+          "attributes": [
+            {
+              "name": "rows",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "columns",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Picture": {
+          "attributes": [
+            {
+              "name": "imageType",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "imageSize",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Cell": {
+          "attributes": [
+            {
+              "name": "text",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "picture",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Picture"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "composition",
+          "source": "Header",
+          "target": "Page",
+          "endpoints": [
+            "Header",
+            "Page"
+          ],
+          "raw": "composition(Header - Page)"
+        },
+        {
+          "type": "composition",
+          "source": "Footer",
+          "target": "Page",
+          "endpoints": [
+            "Footer",
+            "Page"
+          ],
+          "raw": "composition(Footer - Page)"
+        },
+        {
+          "type": "composition",
+          "source": "Page",
+          "target": "Document",
+          "endpoints": [
+            "Page",
+            "Document"
+          ],
+          "raw": "composition(Page - Document)"
+        },
+        {
+          "type": "association",
+          "source": "User",
+          "target": "Document",
+          "endpoints": [
+            "User",
+            "Document"
+          ],
+          "raw": "association(User - Document)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Punctuation",
+          "target": "Sentence",
+          "endpoints": [
+            "Punctuation",
+            "Sentence"
+          ],
+          "raw": "aggregation(Punctuation - Sentence)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Sentence",
+          "target": "Body",
+          "endpoints": [
+            "Sentence",
+            "Body"
+          ],
+          "raw": "aggregation(Sentence - Body)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Word",
+          "target": "Sentence",
+          "endpoints": [
+            "Word",
+            "Sentence"
+          ],
+          "raw": "aggregation(Word - Sentence)"
+        },
+        {
+          "type": "composition",
+          "source": "Body",
+          "target": "Page",
+          "endpoints": [
+            "Body",
+            "Page"
+          ],
+          "raw": "composition(Body - Page)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Table",
+          "target": "Body",
+          "endpoints": [
+            "Table",
+            "Body"
+          ],
+          "raw": "aggregation(Table - Body)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Picture",
+          "target": "Body",
+          "endpoints": [
+            "Picture",
+            "Body"
+          ],
+          "raw": "aggregation(Picture - Body)"
+        },
+        {
+          "type": "composition",
+          "source": "Cell",
+          "target": "Table",
+          "endpoints": [
+            "Cell",
+            "Table"
+          ],
+          "raw": "composition(Cell - Table)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Picture",
+          "target": "Cell",
+          "endpoints": [
+            "Picture",
+            "Cell"
+          ],
+          "raw": "aggregation(Picture - Cell)"
+        }
+      ],
+      "n_classes": 12,
+      "n_attributes": 23,
+      "n_methods": 4,
+      "n_relationships": 12
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX04",
+    "title": "Patient Record and Scheduling System",
+    "text": "A patient record and scheduling system in a doctor’s office is used by the receptionists, nurses, and doctors. The receptionists use the system to enter new patient information when first-time patients visit the doctor. They also schedule all appointments. The nurses use the system to keep track of the results of each visit including diagnosis and medications. For each visit, free form text fields are used captures information on diagnosis and treatment. Multiple medications may be prescribed during each visit. The nurses can also access the information to print out a history of patient visits. The doctors primarily use the system to view patient history. The doctors may enter some patient treatment information and prescriptions occasionally, but most frequently they let the nurses enter this information. -- Each patient is assigned to a family. The head of family is responsible for the person with the primary medical coverage. Information about doctors is maintained since a family has a primary care physician, but different doctors may be the ones seeing the patient during the visit.",
+    "difficulty": 3,
+    "difficulty_label": "Moderate",
+    "difficulty_avg_ed": 3.333,
+    "gold_counts": {
+      "classes": 6,
+      "attributes_plus_operations": 31,
+      "associations": 7
+    },
+    "gold_standard": {
+      "classes": {
+        "Receptionist": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "enterinfopatient",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "scheduleappointment",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Patient": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "gender",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "birthdate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "lastvisitdate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "allergies",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "notes",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Family": {
+          "attributes": [
+            {
+              "name": "nameofamilyhead",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "telephone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "insurancecarrier",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "policynumber",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Appointment": {
+          "attributes": [
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "time",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Time"
+            },
+            {
+              "name": "reason",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Nurse": {
+          "attributes": [
+            {
+              "name": "memberName",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "checkvisit",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "prescribemedication",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "printouthistory",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Prescription": {
+          "attributes": [
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "medication",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "dosage",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Doctor": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "specialty",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "telephone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "viewpatienthistory",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "entertreatmentinformation",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "prescribemedication",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "seepatient",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Visit": {
+          "attributes": [
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "reason",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "diagnosisnotes",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "treatmentnotes",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Receptionist",
+          "target": "Patient",
+          "endpoints": [
+            "Receptionist",
+            "Patient"
+          ],
+          "raw": "association(Receptionist - Patient)"
+        },
+        {
+          "type": "association",
+          "source": "Receptionist",
+          "target": "Appointment",
+          "endpoints": [
+            "Receptionist",
+            "Appointment"
+          ],
+          "raw": "association(Receptionist - Appointment)"
+        },
+        {
+          "type": "association",
+          "source": "Patient",
+          "target": "Appointment",
+          "endpoints": [
+            "Patient",
+            "Appointment"
+          ],
+          "raw": "association(Patient - Appointment)"
+        },
+        {
+          "type": "association",
+          "source": "Patient",
+          "target": "Family",
+          "endpoints": [
+            "Patient",
+            "Family"
+          ],
+          "raw": "association(Patient - Family)"
+        },
+        {
+          "type": "association",
+          "source": "Patient",
+          "target": "Visit",
+          "endpoints": [
+            "Patient",
+            "Visit"
+          ],
+          "raw": "association(Patient - Visit)"
+        },
+        {
+          "type": "association",
+          "source": "Doctor",
+          "target": "Family",
+          "endpoints": [
+            "Doctor",
+            "Family"
+          ],
+          "raw": "association(Doctor - Family)"
+        },
+        {
+          "type": "association",
+          "source": "Doctor",
+          "target": "Visit",
+          "endpoints": [
+            "Doctor",
+            "Visit"
+          ],
+          "raw": "association(Doctor - Visit)"
+        },
+        {
+          "type": "association",
+          "source": "Nurse",
+          "target": "Visit",
+          "endpoints": [
+            "Nurse",
+            "Visit"
+          ],
+          "raw": "association(Nurse - Visit)"
+        },
+        {
+          "type": "association",
+          "source": "Prescription",
+          "target": "Visit",
+          "endpoints": [
+            "Prescription",
+            "Visit"
+          ],
+          "raw": "association(Prescription - Visit)"
+        }
+      ],
+      "n_classes": 8,
+      "n_attributes": 26,
+      "n_methods": 9,
+      "n_relationships": 9
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX05",
+    "title": "Movie-Shop",
+    "text": "Design a system for a movie-shop, in order to handle ordering of movies and browsing of the catalogue of the store, and user subscriptions with rechargeable cards.  Only subscribers are allowed hiring movies with their own card.  Credit is updated on the card during rent operations.  Both users and subscribers can buy a movie and their data are saved in the related order.  When a movie is not available it is ordered .",
+    "difficulty": 2,
+    "difficulty_label": "Easy",
+    "difficulty_avg_ed": 2.333,
+    "gold_counts": {
+      "classes": 8,
+      "attributes_plus_operations": 18,
+      "associations": 11
+    },
+    "gold_standard": {
+      "classes": {
+        "User": {
+          "attributes": [
+            {
+              "name": "firstname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "string"
+            },
+            {
+              "name": "lastname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "string"
+            }
+          ],
+          "methods": []
+        },
+        "Subscriber": {
+          "attributes": [
+            {
+              "name": "telephone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "string"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "string"
+            }
+          ],
+          "methods": []
+        },
+        "Movie-Shop": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "listMovies",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "order",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "subscribe",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Card": {
+          "attributes": [
+            {
+              "name": "credit",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            },
+            {
+              "name": "code",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Movie": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "string"
+            }
+          ],
+          "methods": []
+        },
+        "Order": {
+          "attributes": [
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "date"
+            },
+            {
+              "name": "user",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "User"
+            }
+          ],
+          "methods": []
+        },
+        "Movie-Buy": {
+          "attributes": [
+            {
+              "name": "state{present, to order}",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "boolean"
+            },
+            {
+              "name": "sellingprice",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Movie-Rent": {
+          "attributes": [
+            {
+              "name": "state{in,out}",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "boolean"
+            },
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "date"
+            },
+            {
+              "name": "rentingprice",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "generalization",
+          "source": "Subscriber",
+          "target": "User",
+          "endpoints": [
+            "Subscriber",
+            "User"
+          ],
+          "raw": "generalization(Subscriber - User)"
+        },
+        {
+          "type": "generalization",
+          "source": "Movie-Buy",
+          "target": "Movie",
+          "endpoints": [
+            "Movie-Buy",
+            "Movie"
+          ],
+          "raw": "generalization(Movie-Buy - Movie)"
+        },
+        {
+          "type": "generalization",
+          "source": "Movie-Rent",
+          "target": "Movie",
+          "endpoints": [
+            "Movie-Rent",
+            "Movie"
+          ],
+          "raw": "generalization(Movie-Rent - Movie)"
+        },
+        {
+          "type": "association",
+          "source": "User",
+          "target": "Movie-Shop",
+          "endpoints": [
+            "User",
+            "Movie-Shop"
+          ],
+          "raw": "association(User - Movie-Shop)"
+        },
+        {
+          "type": "association",
+          "source": "Subscriber",
+          "target": "Card",
+          "endpoints": [
+            "Subscriber",
+            "Card"
+          ],
+          "raw": "association(Subscriber - Card)"
+        },
+        {
+          "type": "association",
+          "source": "Movie-Shop",
+          "target": "Card",
+          "endpoints": [
+            "Movie-Shop",
+            "Card"
+          ],
+          "raw": "association(Movie-Shop - Card)"
+        },
+        {
+          "type": "association",
+          "source": "Movie-Shop",
+          "target": "Order",
+          "endpoints": [
+            "Movie-Shop",
+            "Order"
+          ],
+          "raw": "association(Movie-Shop - Order)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Movie",
+          "target": "Movie-Shop",
+          "endpoints": [
+            "Movie",
+            "Movie-Shop"
+          ],
+          "raw": "aggregation(Movie - Movie-Shop)"
+        },
+        {
+          "type": "association",
+          "source": "Order",
+          "target": "Movie-Buy",
+          "endpoints": [
+            "Order",
+            "Movie-Buy"
+          ],
+          "raw": "association(Order - Movie-Buy)"
+        },
+        {
+          "type": "association",
+          "source": "Order",
+          "target": "Movie-Rent",
+          "endpoints": [
+            "Order",
+            "Movie-Rent"
+          ],
+          "raw": "association(Order - Movie-Rent)"
+        },
+        {
+          "type": "association",
+          "source": "Subscriber",
+          "target": "Movie-Rent",
+          "endpoints": [
+            "Subscriber",
+            "Movie-Rent"
+          ],
+          "raw": "association(Subscriber - Movie-Rent)"
+        }
+      ],
+      "n_classes": 8,
+      "n_attributes": 14,
+      "n_methods": 3,
+      "n_relationships": 11
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX06",
+    "title": "Flights",
+    "text": "We want to model a system for management of flights and pilots. An airline operates flights. Each airline has an ID. Each flight has an ID a departure airport and an arrival airport: an airport as a unique identifier. Each flight has a pilot and a co-pilot, and it uses an aircraft of a certain type; a flight has also a departure time and an arrival time. An airline owns a set of aircrafts of different types. An aircraft can be in a working state or it can be under repair. In a particular moment an aircraft can be landed or airborne. A company has a set of pilots: each pilot has an experience level: 1 is minimum, 3 is maximum. A type of aeroplane may need a particular number of pilots, with a different role (e.g.: captain, co-pilot, navigator): there must be at least one captain and one co-pilot, and a captain must have a level 3.",
+    "difficulty": 4,
+    "difficulty_label": "Hard",
+    "difficulty_avg_ed": 3.667,
+    "gold_counts": {
+      "classes": 9,
+      "attributes_plus_operations": 12,
+      "associations": 12
+    },
+    "gold_standard": {
+      "classes": {
+        "Airline": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Aircraft": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "workingstate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Boolean"
+            },
+            {
+              "name": "landed",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Boolean"
+            },
+            {
+              "name": "type",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "TypeofAircraft"
+            }
+          ],
+          "methods": []
+        },
+        "Flight": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "departureairport",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Airport"
+            },
+            {
+              "name": "arrivalairport",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Airport"
+            },
+            {
+              "name": "departuretime",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Time"
+            },
+            {
+              "name": "arrivaltime",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Time"
+            },
+            {
+              "name": "pilot",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Pilot"
+            },
+            {
+              "name": "copilot",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Pilot"
+            }
+          ],
+          "methods": []
+        },
+        "Airport": {
+          "attributes": [
+            {
+              "name": "identifier",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "TypeofAircraft": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "captain",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Pilot"
+            },
+            {
+              "name": "co-pilot",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Pilot"
+            }
+          ],
+          "methods": []
+        },
+        "Pilot": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "experiencelevel",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "role",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Aircraft",
+          "target": "Airline",
+          "endpoints": [
+            "Aircraft",
+            "Airline"
+          ],
+          "raw": "association(Aircraft - Airline)"
+        },
+        {
+          "type": "association",
+          "source": "Flight",
+          "target": "Airline",
+          "endpoints": [
+            "Flight",
+            "Airline"
+          ],
+          "raw": "association(Flight - Airline)"
+        },
+        {
+          "type": "association",
+          "source": "Flight",
+          "target": "Aircraft",
+          "endpoints": [
+            "Flight",
+            "Aircraft"
+          ],
+          "raw": "association(Flight - Aircraft)"
+        },
+        {
+          "type": "generalization",
+          "source": "Aircraft",
+          "target": "TypeofAircraft",
+          "endpoints": [
+            "Aircraft",
+            "TypeofAircraft"
+          ],
+          "raw": "generalization(Aircraft - TypeofAircraft)"
+        },
+        {
+          "type": "association",
+          "source": "Flight",
+          "target": "Airport",
+          "endpoints": [
+            "Flight",
+            "Airport"
+          ],
+          "raw": "association(Flight - Airport)"
+        },
+        {
+          "type": "association",
+          "source": "Pilot",
+          "target": "TypeofAircraft",
+          "endpoints": [
+            "Pilot",
+            "TypeofAircraft"
+          ],
+          "raw": "association(Pilot - TypeofAircraft)"
+        },
+        {
+          "type": "association",
+          "source": "Pilot",
+          "target": "Flight",
+          "endpoints": [
+            "Pilot",
+            "Flight"
+          ],
+          "raw": "association(Pilot - Flight)"
+        }
+      ],
+      "n_classes": 6,
+      "n_attributes": 19,
+      "n_methods": 0,
+      "n_relationships": 7
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX07",
+    "title": "Bank System",
+    "text": "A bank system contains data on customers (identified by name and address) and their accounts. Each account has a balance and there are 2 type of accounts: one for savings which offers an interest rate, the other for investments, used to buy stocks. Stocks are bought at a certain quantity for a certain price (ticker) and the bank applies commission on stock orders.",
+    "difficulty": 1,
+    "difficulty_label": "Very Easy",
+    "difficulty_avg_ed": 1,
+    "gold_counts": {
+      "classes": 6,
+      "attributes_plus_operations": 5,
+      "associations": 7
+    },
+    "gold_standard": {
+      "classes": {
+        "Customer": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Account": {
+          "attributes": [
+            {
+              "name": "balance",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Savings": {
+          "attributes": [
+            {
+              "name": "interestrate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Investments": {
+          "attributes": [],
+          "methods": []
+        },
+        "Stock Order": {
+          "attributes": [
+            {
+              "name": "commision",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Stock": {
+          "attributes": [
+            {
+              "name": "quantity",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "price",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Customer",
+          "target": "Account",
+          "endpoints": [
+            "Customer",
+            "Account"
+          ],
+          "raw": "association(Customer - Account)"
+        },
+        {
+          "type": "generalization",
+          "source": "Savings",
+          "target": "Account",
+          "endpoints": [
+            "Savings",
+            "Account"
+          ],
+          "raw": "generalization(Savings - Account)"
+        },
+        {
+          "type": "generalization",
+          "source": "Investments",
+          "target": "Account",
+          "endpoints": [
+            "Investments",
+            "Account"
+          ],
+          "raw": "generalization(Investments - Account)"
+        },
+        {
+          "type": "association",
+          "source": "Stock Order",
+          "target": "Stock",
+          "endpoints": [
+            "Stock Order",
+            "Stock"
+          ],
+          "raw": "association(Stock Order - Stock)"
+        },
+        {
+          "type": "association",
+          "source": "Investments",
+          "target": "Stock",
+          "endpoints": [
+            "Investments",
+            "Stock"
+          ],
+          "raw": "association(Investments - Stock)"
+        }
+      ],
+      "n_classes": 6,
+      "n_attributes": 7,
+      "n_methods": 0,
+      "n_relationships": 5
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX08",
+    "title": "Veterinary Clinic",
+    "text": "The owner of a veterinary clinic wants to create a database to store information about all veterinary services performed. After some research he came up with the following requirements:\n\n- For each admitted animal, its name, breed (if any) and owner must be stored. Each animal should be given an unique numeric identifier.\n\n- For each owner, its name, address and phone number should be stored. An unique numeric identifier should also be generated for each one of them.\n\n- An animal might be owner-less. This happens frequently as the clinic often rescues abandoned dogs from the streets in order to treat them and get them new owners.\n\n- It should be possible to store information about a specific breed even if no animals of that breed have been treated at the clinic.\n\n- Each appointement always has a responsible physician. All appointements start at a certain date and time; and are attended by an animal (and of course its owner).\n\n- For each physician, his name, address and phone number should be stored. An unique numeric identifier should also be generated for each one of them.\n\n- In an appointement, several medical conditions might be detected. Each condition has a common name and a scientific name. No two conditions have the same scientific name.\n\n- It should be possible to store information about the most common conditions for each different breed in the database.",
+    "difficulty": 2,
+    "difficulty_label": "Easy",
+    "difficulty_avg_ed": 2,
+    "gold_counts": {
+      "classes": 7,
+      "attributes_plus_operations": 11,
+      "associations": 8
+    },
+    "gold_standard": {
+      "classes": {
+        "Owner": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phonenumber",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Physician": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phonenumber",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Animal": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Appointment": {
+          "attributes": [
+            {
+              "name": "startdate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "starttime",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Time"
+            }
+          ],
+          "methods": []
+        },
+        "Breed": {
+          "attributes": [
+            {
+              "name": "type",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Medical Condition": {
+          "attributes": [
+            {
+              "name": "commonname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "scientificname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Animal",
+          "target": "Owner",
+          "endpoints": [
+            "Animal",
+            "Owner"
+          ],
+          "raw": "association(Animal - Owner)"
+        },
+        {
+          "type": "association",
+          "source": "Appointment",
+          "target": "Owner",
+          "endpoints": [
+            "Appointment",
+            "Owner"
+          ],
+          "raw": "association(Appointment - Owner)"
+        },
+        {
+          "type": "association",
+          "source": "Appointment",
+          "target": "Animal",
+          "endpoints": [
+            "Appointment",
+            "Animal"
+          ],
+          "raw": "association(Appointment - Animal)"
+        },
+        {
+          "type": "association",
+          "source": "Animal",
+          "target": "Breed",
+          "endpoints": [
+            "Animal",
+            "Breed"
+          ],
+          "raw": "association(Animal - Breed)"
+        },
+        {
+          "type": "association",
+          "source": "Breed",
+          "target": "Medical Condition",
+          "endpoints": [
+            "Breed",
+            "Medical Condition"
+          ],
+          "raw": "association(Breed - Medical Condition)"
+        },
+        {
+          "type": "association",
+          "source": "Appointment",
+          "target": "Medical Condition",
+          "endpoints": [
+            "Appointment",
+            "Medical Condition"
+          ],
+          "raw": "association(Appointment - Medical Condition)"
+        },
+        {
+          "type": "association",
+          "source": "Appointment",
+          "target": "Physician",
+          "endpoints": [
+            "Appointment",
+            "Physician"
+          ],
+          "raw": "association(Appointment - Physician)"
+        }
+      ],
+      "n_classes": 6,
+      "n_attributes": 15,
+      "n_methods": 0,
+      "n_relationships": 7
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX09",
+    "title": "Auto Repair",
+    "text": "An auto repair shop, that sells and mounts parts and accessories for all kinds of vehicles, wants a new information system to manage their clients, parts, accessories and assembly services:\n\n- There are several employees. Each one of them has an unique identifying number, a name and an address.\n\n- In this shop, assembly services, where parts and accessories are installed in a vehicle, are executed. For each one these services the following data must be stored: In which car the service was executed, how many kms had the car at the time, who was the responsible employee, which parts and accessories were fitted, how many work hours did it take and the admission and finish dates.\n\n- Parts and accessories are only sold together with an assembly service.\n\n- Each part/accessory only fits in some car models. Therefore, it is important to store that information.\n\n- Each part/accessory has a category (radio, tyre, …), a serial number and a price.\n\n- Each car has a license plate, a make, a model, a color and an owner. Each owner has a name, identifying number, address and a phone.\n\n- One person can own more than one car but one car only has one owner.",
+    "difficulty": 3,
+    "difficulty_label": "Moderate",
+    "difficulty_avg_ed": 2.667,
+    "gold_counts": {
+      "classes": 9,
+      "attributes_plus_operations": 13,
+      "associations": 10
+    },
+    "gold_standard": {
+      "classes": {
+        "Employee": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Assembly Service": {
+          "attributes": [
+            {
+              "name": "kmscar",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "workhours",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "admissiondate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "finishdate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": []
+        },
+        "Part / Accessory": {
+          "attributes": [
+            {
+              "name": "category",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "serialnumber",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "price",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Car": {
+          "attributes": [
+            {
+              "name": "plate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "make",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "model",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "color",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Owner": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Employee",
+          "target": "Assembly Service",
+          "endpoints": [
+            "Employee",
+            "Assembly Service"
+          ],
+          "raw": "association(Employee - Assembly Service)"
+        },
+        {
+          "type": "association",
+          "source": "Assembly Service",
+          "target": "Part / Accessory",
+          "endpoints": [
+            "Assembly Service",
+            "Part / Accessory"
+          ],
+          "raw": "association(Assembly Service - Part / Accessory)"
+        },
+        {
+          "type": "association",
+          "source": "Assembly Service",
+          "target": "Car",
+          "endpoints": [
+            "Assembly Service",
+            "Car"
+          ],
+          "raw": "association(Assembly Service - Car)"
+        },
+        {
+          "type": "association",
+          "source": "Part / Accessory",
+          "target": "Car",
+          "endpoints": [
+            "Part / Accessory",
+            "Car"
+          ],
+          "raw": "association(Part / Accessory - Car)"
+        },
+        {
+          "type": "association",
+          "source": "Car",
+          "target": "Owner",
+          "endpoints": [
+            "Car",
+            "Owner"
+          ],
+          "raw": "association(Car - Owner)"
+        }
+      ],
+      "n_classes": 5,
+      "n_attributes": 18,
+      "n_methods": 0,
+      "n_relationships": 5
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX10",
+    "title": "Restaurant",
+    "text": "The owner of a small restaurant wants a new information system to store data for all meals consumed there and also to keep a record of ingredients kept in stock. After some research he reached the following requirements list:\n\n- Each ingredient has a name, a measuring unit (e.g. olive oil is measured in liters, while eggs are unit based) and a quantity in stock. There are no two ingredients with the same name.\n\n- Each dish is composed of several ingredients in a certain quantity. An ingredient can, of course, be used in different dishes.\n\n- A dish has an unique name and a numeric identifier.\n\n- There are several tables at the restaurant. Each one of them has an unique numeric identifier and a maximum ammount of people that can be seated there.\n\n- In each meal, several dishes are consumed at a certain table. The same dish can be eaten more than once in the same meal.\n\n- A meal takes place in a certain date and has a start and end time. Each meal has a responsible waiter.\n\n- A waiter has an unique numerical identifier, a name, an address and a phone number.\n\n- In some cases it is important to store information about the client that consumed the meal. A client has a tax identification number, a name and an address.",
+    "difficulty": 3,
+    "difficulty_label": "Moderate",
+    "difficulty_avg_ed": 2.667,
+    "gold_counts": {
+      "classes": 7,
+      "attributes_plus_operations": 15,
+      "associations": 7
+    },
+    "gold_standard": {
+      "classes": {
+        "Ingredient": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "measuringunits",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "quantity",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Dish": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Meal": {
+          "attributes": [
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "starttime",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Time"
+            },
+            {
+              "name": "endtime",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Time"
+            }
+          ],
+          "methods": []
+        },
+        "Table": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "nofpeople",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Client": {
+          "attributes": [
+            {
+              "name": "taxid",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Waiter": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phonenumber",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Ingredient",
+          "target": "Dish",
+          "endpoints": [
+            "Ingredient",
+            "Dish"
+          ],
+          "raw": "association(Ingredient - Dish)"
+        },
+        {
+          "type": "association",
+          "source": "Dish",
+          "target": "Meal",
+          "endpoints": [
+            "Dish",
+            "Meal"
+          ],
+          "raw": "association(Dish - Meal)"
+        },
+        {
+          "type": "association",
+          "source": "Table",
+          "target": "Meal",
+          "endpoints": [
+            "Table",
+            "Meal"
+          ],
+          "raw": "association(Table - Meal)"
+        },
+        {
+          "type": "association",
+          "source": "Client",
+          "target": "Meal",
+          "endpoints": [
+            "Client",
+            "Meal"
+          ],
+          "raw": "association(Client - Meal)"
+        },
+        {
+          "type": "association",
+          "source": "Waiter",
+          "target": "Meal",
+          "endpoints": [
+            "Waiter",
+            "Meal"
+          ],
+          "raw": "association(Waiter - Meal)"
+        }
+      ],
+      "n_classes": 6,
+      "n_attributes": 17,
+      "n_methods": 0,
+      "n_relationships": 5
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX11",
+    "title": "Deliveries",
+    "text": "The owner of a small delivery company plans to have an information system that allows him to save data about his customers and deliveries. After some time studying the problem, he reached the following requirements:\n\n- Each customer has a VAT number, a name, a phone number and an address. There are no two clients with the same VAT number.\n\n- When a customer wants to send a package to another customer, he just has to login to the company website, select the customer he wants to send the package to, enter the package’s weight and if the delivery is normal or urgent. He then receives an unique identifier code that he writes on the package.\n\n- The package is then delivered by the customer at the delivery center of his choosing. A delivery center has a unique name and an address.\n\n- Each client has an associated delivery center. This delivery center is chosen by the company and it is normally the one closest to the customer’s house.\n\n- The package is them routed through an internal system until it reaches the delivery center of the recipient.\n\n- The package is then delivered by hand from that delivery center to the recipient by a courier.\n\n- Couriers have a single VAT number, a name and a phone number. Each courier works in a single delivery center.\n\n- A courier is assigned to a packet as soon as the packet is introduced in the system.",
+    "difficulty": 3,
+    "difficulty_label": "Moderate",
+    "difficulty_avg_ed": 3.333,
+    "gold_counts": {
+      "classes": 6,
+      "attributes_plus_operations": 11,
+      "associations": 9
+    },
+    "gold_standard": {
+      "classes": {
+        "Customer": {
+          "attributes": [
+            {
+              "name": "Vat",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "login",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "selectrecipient",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "enterweight",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "selectdelivery",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Package": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "weight",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            },
+            {
+              "name": "urgent",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Boolean"
+            }
+          ],
+          "methods": []
+        },
+        "Delivery Center": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Courier": {
+          "attributes": [
+            {
+              "name": "Vat",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Customer",
+          "target": "Customer",
+          "endpoints": [
+            "Customer",
+            "Customer"
+          ],
+          "raw": "association(Customer - Customer)"
+        },
+        {
+          "type": "association",
+          "source": "Customer",
+          "target": "Package",
+          "endpoints": [
+            "Customer",
+            "Package"
+          ],
+          "raw": "association(Customer - Package)"
+        },
+        {
+          "type": "association",
+          "source": "Customer",
+          "target": "Delivery Center",
+          "endpoints": [
+            "Customer",
+            "Delivery Center"
+          ],
+          "raw": "association(Customer - Delivery Center)"
+        },
+        {
+          "type": "association",
+          "source": "Package",
+          "target": "Delivery Center",
+          "endpoints": [
+            "Package",
+            "Delivery Center"
+          ],
+          "raw": "association(Package - Delivery Center)"
+        },
+        {
+          "type": "association",
+          "source": "Delivery Center",
+          "target": "Courier",
+          "endpoints": [
+            "Delivery Center",
+            "Courier"
+          ],
+          "raw": "association(Delivery Center - Courier)"
+        },
+        {
+          "type": "association",
+          "source": "Package",
+          "target": "Courier",
+          "endpoints": [
+            "Package",
+            "Courier"
+          ],
+          "raw": "association(Package - Courier)"
+        }
+      ],
+      "n_classes": 4,
+      "n_attributes": 12,
+      "n_methods": 4,
+      "n_relationships": 6
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX12",
+    "title": "Furniture",
+    "text": "The known furniture factory Hi-Key-Ah, intends to implement an information system to store all data on the different types of furniture and components it produces:\n\n- The factory produces several lines of furniture, each with a different name and consisting of several pieces of furniture of different types (beds, tables, chairs, …).\n\n- All furniture pieces have a type, a single reference (eg CC6578) and a selling price.\n\n- The major competitive advantage of this innovative plant is the fact that each component produced can be used in more than one piece of furniture.\n\n- Each piece of furniture is thus composed of several components. The same component can be used more than once in the same piece.\n\n- Every type of component produced is assigned a unique numerical code, a manufacturing price and a type (screw, hinge, shelf …).\n\n- The furniture is then sold in various stores throughout the world. Each store has a different address and a fax number.\n\n- To make the manufacturing process more efficient, stores have to place orders everytime they need to replenish their stock. These orders must also be stored in the database.\n\n- Each order has a order number, a date, the store that placed the order as well as a list of all the ordered furniture and their quantities.",
+    "difficulty": 2,
+    "difficulty_label": "Easy",
+    "difficulty_avg_ed": 2.333,
+    "gold_counts": {
+      "classes": 6,
+      "attributes_plus_operations": 11,
+      "associations": 5
+    },
+    "gold_standard": {
+      "classes": {
+        "Store": {
+          "attributes": [
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "Fax",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Furniture Line": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Piece of Furniture": {
+          "attributes": [
+            {
+              "name": "type",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "reference",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "price",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Order": {
+          "attributes": [
+            {
+              "name": "number",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": []
+        },
+        "Component": {
+          "attributes": [
+            {
+              "name": "numericalcode",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "price",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Component Type": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Piece of Furniture",
+          "target": "Store",
+          "endpoints": [
+            "Piece of Furniture",
+            "Store"
+          ],
+          "raw": "association(Piece of Furniture - Store)"
+        },
+        {
+          "type": "association",
+          "source": "Order",
+          "target": "Store",
+          "endpoints": [
+            "Order",
+            "Store"
+          ],
+          "raw": "association(Order - Store)"
+        },
+        {
+          "type": "association",
+          "source": "Piece of Furniture",
+          "target": "Furniture Line",
+          "endpoints": [
+            "Piece of Furniture",
+            "Furniture Line"
+          ],
+          "raw": "association(Piece of Furniture - Furniture Line)"
+        },
+        {
+          "type": "association",
+          "source": "Order",
+          "target": "Piece of Furniture",
+          "endpoints": [
+            "Order",
+            "Piece of Furniture"
+          ],
+          "raw": "association(Order - Piece of Furniture)"
+        },
+        {
+          "type": "association",
+          "source": "Component",
+          "target": "Piece of Furniture",
+          "endpoints": [
+            "Component",
+            "Piece of Furniture"
+          ],
+          "raw": "association(Component - Piece of Furniture)"
+        },
+        {
+          "type": "association",
+          "source": "Component",
+          "target": "Component Type",
+          "endpoints": [
+            "Component",
+            "Component Type"
+          ],
+          "raw": "association(Component - Component Type)"
+        }
+      ],
+      "n_classes": 6,
+      "n_attributes": 11,
+      "n_methods": 0,
+      "n_relationships": 6
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX13",
+    "title": "Factory",
+    "text": "Create a database for a factory with the following requirements. Don’t forget to add unique identifiers for each one of the entities if needed.\n\n- A factory has several machines. Each one of them is operated by several workers.\n\n- A worker might work in more than one machine.\n\n- In this factory, several products of different types, are produced. Each different type of product is produced in a single machine. But, the same machine can produce more than one type of product.\n\n- Products from the same type are all produced from the same single material and have the same weigth.\n\n- Clients can issue purchase orders. Each order has a list of the desired products and their quantity.\n\n- For each worker, the following data should be stored in the database: name (first and last), birth date, address and a list of his skills.\n\n- For each machine, the following data should be stored: serial number, make, model and purchase date.\n\n- For each client, the followig data should be stored: name, address, phone number and name of the contact person (if any).\n\n- For each purchase order, the following date should be stored: order number, date it has been made, expected and actual delivery date.",
+    "difficulty": 2,
+    "difficulty_label": "Easy",
+    "difficulty_avg_ed": 1.667,
+    "gold_counts": {
+      "classes": 8,
+      "attributes_plus_operations": 19,
+      "associations": 8
+    },
+    "gold_standard": {
+      "classes": {
+        "Machine": {
+          "attributes": [
+            {
+              "name": "serialnumber",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "make",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "model",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "purchasedate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": []
+        },
+        "Worker": {
+          "attributes": [
+            {
+              "name": "firstname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "lastname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "birth_date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Skill": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Product Type": {
+          "attributes": [
+            {
+              "name": "material",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "weight",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Product": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Client": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "contact_person",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Order": {
+          "attributes": [
+            {
+              "name": "number",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "expected_delivery_date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "actual_delivery_date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Machine",
+          "target": "Worker",
+          "endpoints": [
+            "Machine",
+            "Worker"
+          ],
+          "raw": "association(Machine - Worker)"
+        },
+        {
+          "type": "association",
+          "source": "Worker",
+          "target": "Skill",
+          "endpoints": [
+            "Worker",
+            "Skill"
+          ],
+          "raw": "association(Worker - Skill)"
+        },
+        {
+          "type": "association",
+          "source": "Machine",
+          "target": "Product Type",
+          "endpoints": [
+            "Machine",
+            "Product Type"
+          ],
+          "raw": "association(Machine - Product Type)"
+        },
+        {
+          "type": "association",
+          "source": "Product Type",
+          "target": "Product",
+          "endpoints": [
+            "Product Type",
+            "Product"
+          ],
+          "raw": "association(Product Type - Product)"
+        },
+        {
+          "type": "association",
+          "source": "Client",
+          "target": "Order",
+          "endpoints": [
+            "Client",
+            "Order"
+          ],
+          "raw": "association(Client - Order)"
+        },
+        {
+          "type": "association",
+          "source": "Order",
+          "target": "Product",
+          "endpoints": [
+            "Order",
+            "Product"
+          ],
+          "raw": "association(Order - Product)"
+        }
+      ],
+      "n_classes": 7,
+      "n_attributes": 21,
+      "n_methods": 0,
+      "n_relationships": 6
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX14",
+    "title": "Bycicle Rental",
+    "text": "A bicycle renting company wants to create an information system that allows it to store the data regarding all their reservations and rentals. The system should follow these requirements:\n\n- It should be possible to store the national id number (NIN), tax identification number (TIN), name and address for every client. The NIN and TIN must be different for every client and all clients should have at least a TIN and a name.\n\n- The database should also contain information about the bicycle models that can be rented- Each model has an unique name, a type (that can only be road, mountain, bmx or hybrid) and the number of gears.\n\n- Each bicycle has a unique identifying number and a model.\n\n- The company has several different stores where bicycles can be picked up and returned. Each one of these stores is identified by an unique name and has an address (both mandatory).\n\n- When a reservation is made, the following data must be known: which client did the reservation, when will he pick up the bike (day), which bike model he wants and where will he pick up the bike (store).\n\n- When a bike is picked up, the actual bike that was picked up must be stored in the database.\n\n- When a bike is returned, the return date should be stored in the database.",
+    "difficulty": 3,
+    "difficulty_label": "Moderate",
+    "difficulty_avg_ed": 2.667,
+    "gold_counts": {
+      "classes": 5,
+      "attributes_plus_operations": 12,
+      "associations": 5
+    },
+    "gold_standard": {
+      "classes": {
+        "Client": {
+          "attributes": [
+            {
+              "name": "NIN",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "TIN",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "reserveabike",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Bycicle": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Bycicle Model": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "nofgears",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Reservation": {
+          "attributes": [
+            {
+              "name": "pickup_day",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "return_date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": []
+        },
+        "Store": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Type": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Road": {
+          "attributes": [],
+          "methods": []
+        },
+        "Mountain": {
+          "attributes": [],
+          "methods": []
+        },
+        "BMX": {
+          "attributes": [],
+          "methods": []
+        },
+        "Hybrid": {
+          "attributes": [],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "association",
+          "source": "Client",
+          "target": "Reservation",
+          "endpoints": [
+            "Client",
+            "Reservation"
+          ],
+          "raw": "association(Client - Reservation)"
+        },
+        {
+          "type": "association",
+          "source": "Bycicle",
+          "target": "Reservation",
+          "endpoints": [
+            "Bycicle",
+            "Reservation"
+          ],
+          "raw": "association(Bycicle - Reservation)"
+        },
+        {
+          "type": "association",
+          "source": "Reservation",
+          "target": "Store",
+          "endpoints": [
+            "Reservation",
+            "Store"
+          ],
+          "raw": "association(Reservation - Store)"
+        },
+        {
+          "type": "association",
+          "source": "Bycicle",
+          "target": "Store",
+          "endpoints": [
+            "Bycicle",
+            "Store"
+          ],
+          "raw": "association(Bycicle - Store)"
+        },
+        {
+          "type": "association",
+          "source": "Bycicle",
+          "target": "Bycicle Model",
+          "endpoints": [
+            "Bycicle",
+            "Bycicle Model"
+          ],
+          "raw": "association(Bycicle - Bycicle Model)"
+        },
+        {
+          "type": "association",
+          "source": "Reservation",
+          "target": "Bycicle Model",
+          "endpoints": [
+            "Reservation",
+            "Bycicle Model"
+          ],
+          "raw": "association(Reservation - Bycicle Model)"
+        },
+        {
+          "type": "association",
+          "source": "Bycicle Model",
+          "target": "Type",
+          "endpoints": [
+            "Bycicle Model",
+            "Type"
+          ],
+          "raw": "association(Bycicle Model - Type)"
+        },
+        {
+          "type": "generalization",
+          "source": "Road",
+          "target": "Type",
+          "endpoints": [
+            "Road",
+            "Type"
+          ],
+          "raw": "generalization(Road - Type)"
+        },
+        {
+          "type": "generalization",
+          "source": "Mountain",
+          "target": "Type",
+          "endpoints": [
+            "Mountain",
+            "Type"
+          ],
+          "raw": "generalization(Mountain - Type)"
+        },
+        {
+          "type": "generalization",
+          "source": "BMX",
+          "target": "Type",
+          "endpoints": [
+            "BMX",
+            "Type"
+          ],
+          "raw": "generalization(BMX - Type)"
+        },
+        {
+          "type": "generalization",
+          "source": "Hybrid",
+          "target": "Type",
+          "endpoints": [
+            "Hybrid",
+            "Type"
+          ],
+          "raw": "generalization(Hybrid - Type)"
+        }
+      ],
+      "n_classes": 10,
+      "n_attributes": 12,
+      "n_methods": 1,
+      "n_relationships": 11
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX15",
+    "title": "Saturn Int. Management",
+    "text": "Saturn Int. management wants to improve their security measures, both for their building and on site. They would like to prevent people who are not part of the company to use their car park.\n\nSaturn Int. has decided to issue identity cards to all employees. Each card records the name, department and number of a company staff, and give them access to the company car park. Employees are asked to wear the cards while on the site.\n\nThere is a barrier and a card reader placed at the entrance to the car park. When a driver drives his car into the car park, he/she inserts his or her identity card into the card reader. The card reader then verify the card number to see if it is known to the system. If the number is recognized, the reader sends a signal to trigger the barrier to rise. The driver can then drive his/her car into the car park.\n\nThere is another barrier at the exit of the car park, which is automatically raised when a car wishes to leave the car park.\n\nA sign at the entrance display “Full” when there are no spaces in the car park. It is only switched off when a car leaves.\n\nThere is another type of card for guests, which also permits access to the car park. The card records a number and the current date. Such cards may be sent out in advance, or collected from reception. All guest cards must be returned to reception when the visitor leaves Saturn Int.",
+    "difficulty": 4,
+    "difficulty_label": "Hard",
+    "difficulty_avg_ed": 4.333,
+    "gold_counts": {
+      "classes": 8,
+      "attributes_plus_operations": 6,
+      "associations": 8
+    },
+    "gold_standard": {
+      "classes": {
+        "Barrier": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "rise",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Card Reader": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "insertcard",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "verifycardnumber",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "showsuccessmessage",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "showfailmessage",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "sendsignal",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "ejectcard",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Car Park": {
+          "attributes": [
+            {
+              "name": "numberofspaces",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "numberfreespaces",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": [
+            {
+              "name": "carisleaving",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Sign": {
+          "attributes": [
+            {
+              "name": "isfull",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Boolean"
+            }
+          ],
+          "methods": [
+            {
+              "name": "switch",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Card": {
+          "attributes": [
+            {
+              "name": "number",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Identity Card": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "department",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "issue",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Guest Card": {
+          "attributes": [
+            {
+              "name": "currentdate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": [
+            {
+              "name": "sent",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "collected",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "return",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Reception": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "givecard",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "takecard",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        }
+      },
+      "relationships": [
+        {
+          "type": "composition",
+          "source": "Barrier",
+          "target": "Car Park",
+          "endpoints": [
+            "Barrier",
+            "Car Park"
+          ],
+          "raw": "composition(Barrier - Car Park)"
+        },
+        {
+          "type": "composition",
+          "source": "Card Reader",
+          "target": "Car Park",
+          "endpoints": [
+            "Card Reader",
+            "Car Park"
+          ],
+          "raw": "composition(Card Reader - Car Park)"
+        },
+        {
+          "type": "composition",
+          "source": "Sign",
+          "target": "Car Park",
+          "endpoints": [
+            "Sign",
+            "Car Park"
+          ],
+          "raw": "composition(Sign - Car Park)"
+        },
+        {
+          "type": "generalization",
+          "source": "Identity Card",
+          "target": "Card",
+          "endpoints": [
+            "Identity Card",
+            "Card"
+          ],
+          "raw": "generalization(Identity Card - Card)"
+        },
+        {
+          "type": "generalization",
+          "source": "Guest Card",
+          "target": "Card",
+          "endpoints": [
+            "Guest Card",
+            "Card"
+          ],
+          "raw": "generalization(Guest Card - Card)"
+        },
+        {
+          "type": "association",
+          "source": "Card Reader",
+          "target": "Card",
+          "endpoints": [
+            "Card Reader",
+            "Card"
+          ],
+          "raw": "association(Card Reader - Card)"
+        },
+        {
+          "type": "association",
+          "source": "Guest Card",
+          "target": "Reception",
+          "endpoints": [
+            "Guest Card",
+            "Reception"
+          ],
+          "raw": "association(Guest Card - Reception)"
+        }
+      ],
+      "n_classes": 8,
+      "n_attributes": 7,
+      "n_methods": 15,
+      "n_relationships": 7
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX16",
+    "title": "OOBank",
+    "text": "This system provides the basic services to manage bank accounts at a bank called OOBank. OOBank has many branches, each of which has an address and branch number. A client opens accounts at a branch. Each account is uniquely identified by an account number; it has a balance and a credit or overdraft limit. There are many types of accounts, including: a mortgage account (which has a property as collateral), a checking account, and a credit card account (which has an expiry date and can have secondary cards attached to it). It is possible to have a joint account (e.g. for a husband and wife). Each type of account has a particular interest rate, a monthly fee and a specific set of privileges (e.g. ability to write checks, insurance for purchases etc.). OOBank is divided into divisions and subdivisions (such as Planning, Investments and Consumer); the branches are considered subdivisions of the Consumer Division. Each division has a manager and a set of other employees. Each customer is assigned a particular employee as his or her ‘personal banker’.",
+    "difficulty": 3,
+    "difficulty_label": "Moderate",
+    "difficulty_avg_ed": 3,
+    "gold_counts": {
+      "classes": 11,
+      "attributes_plus_operations": 13,
+      "associations": 13
+    },
+    "gold_standard": {
+      "classes": {
+        "Subdivision": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Branch": {
+          "attributes": [
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "number",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Division": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Employee": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "role",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Manager": {
+          "attributes": [],
+          "methods": []
+        },
+        "Client": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "openaccount",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "closeaccount",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Account": {
+          "attributes": [
+            {
+              "name": "number",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "balance",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            },
+            {
+              "name": "creditlimit",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "AccountType": {
+          "attributes": [
+            {
+              "name": "interestrate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            },
+            {
+              "name": "monthlyfee",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            },
+            {
+              "name": "checksallowed",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Boolean"
+            },
+            {
+              "name": "insuranceAvailable",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Boolean"
+            }
+          ],
+          "methods": []
+        },
+        "Credit Card": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "number",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Credit Card Account": {
+          "attributes": [
+            {
+              "name": "expirydate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": []
+        },
+        "Checking Account": {
+          "attributes": [],
+          "methods": []
+        },
+        "MortgageAccount": {
+          "attributes": [
+            {
+              "name": "collateralProperty",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Joint Account": {
+          "attributes": [
+            {
+              "name": "secondclient",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Client"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "generalization",
+          "source": "Branch",
+          "target": "Subdivision",
+          "endpoints": [
+            "Branch",
+            "Subdivision"
+          ],
+          "raw": "generalization(Branch - Subdivision)"
+        },
+        {
+          "type": "composition",
+          "source": "Subdivision",
+          "target": "Division",
+          "endpoints": [
+            "Subdivision",
+            "Division"
+          ],
+          "raw": "composition(Subdivision - Division)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Employee",
+          "target": "Division",
+          "endpoints": [
+            "Employee",
+            "Division"
+          ],
+          "raw": "aggregation(Employee - Division)"
+        },
+        {
+          "type": "generalization",
+          "source": "Manager",
+          "target": "Employee",
+          "endpoints": [
+            "Manager",
+            "Employee"
+          ],
+          "raw": "generalization(Manager - Employee)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Manager",
+          "target": "Division",
+          "endpoints": [
+            "Manager",
+            "Division"
+          ],
+          "raw": "aggregation(Manager - Division)"
+        },
+        {
+          "type": "association",
+          "source": "Employee",
+          "target": "Client",
+          "endpoints": [
+            "Employee",
+            "Client"
+          ],
+          "raw": "association(Employee - Client)"
+        },
+        {
+          "type": "association",
+          "source": "Branch",
+          "target": "Client",
+          "endpoints": [
+            "Branch",
+            "Client"
+          ],
+          "raw": "association(Branch - Client)"
+        },
+        {
+          "type": "composition",
+          "source": "Account",
+          "target": "Client",
+          "endpoints": [
+            "Account",
+            "Client"
+          ],
+          "raw": "composition(Account - Client)"
+        },
+        {
+          "type": "association",
+          "source": "Account",
+          "target": "AccountType",
+          "endpoints": [
+            "Account",
+            "AccountType"
+          ],
+          "raw": "association(Account - AccountType)"
+        },
+        {
+          "type": "generalization",
+          "source": "Credit Card Account",
+          "target": "Account",
+          "endpoints": [
+            "Credit Card Account",
+            "Account"
+          ],
+          "raw": "generalization(Credit Card Account - Account)"
+        },
+        {
+          "type": "generalization",
+          "source": "Checking Account",
+          "target": "Account",
+          "endpoints": [
+            "Checking Account",
+            "Account"
+          ],
+          "raw": "generalization(Checking Account - Account)"
+        },
+        {
+          "type": "generalization",
+          "source": "MortgageAccount",
+          "target": "Account",
+          "endpoints": [
+            "MortgageAccount",
+            "Account"
+          ],
+          "raw": "generalization(MortgageAccount - Account)"
+        },
+        {
+          "type": "generalization",
+          "source": "Joint Account",
+          "target": "Account",
+          "endpoints": [
+            "Joint Account",
+            "Account"
+          ],
+          "raw": "generalization(Joint Account - Account)"
+        },
+        {
+          "type": "association",
+          "source": "Joint Account",
+          "target": "Client",
+          "endpoints": [
+            "Joint Account",
+            "Client"
+          ],
+          "raw": "association(Joint Account - Client)"
+        },
+        {
+          "type": "composition",
+          "source": "Credit Card",
+          "target": "Credit Card Account",
+          "endpoints": [
+            "Credit Card",
+            "Credit Card Account"
+          ],
+          "raw": "composition(Credit Card - Credit Card Account)"
+        }
+      ],
+      "n_classes": 13,
+      "n_attributes": 19,
+      "n_methods": 2,
+      "n_relationships": 15
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX17",
+    "title": "Prepaid Cell Phone",
+    "text": "The contract of a prepaid cell phone should be modelled and implemented. A basic contract has a contract number (of type int) and a balance (of type double), but no monthly charges. The contract number is not automatically generated, but is to be set as a parameter by the constructor as well as the initial balance. The balance has a getter and a setter. The following options can be added to a contract (if needed also several times):\n\n- 100 MB of data (monthly charge 1.00€)\n\n- 50 SMS (monthly charge 0.50€)\n\n- 50 minutes (monthly charge 1.50€)\n\n- Double Transfer Rate (monthly charge 2.00€) implement this requirement with the help of the decorator pattern. All contract elements should be able to understand the methods getCharges():double, getBalance():double and setBalance(double).\n\nThe method getCharges() should provide the monthly charge of a contract with all its options selected. The methods getBalance() and setBalance() should be passed through and access the basic contract.",
+    "difficulty": 2,
+    "difficulty_label": "Easy",
+    "difficulty_avg_ed": 2.333,
+    "gold_counts": {
+      "classes": 8,
+      "attributes_plus_operations": 5,
+      "associations": 8
+    },
+    "gold_standard": {
+      "classes": {
+        "Contract": {
+          "attributes": [],
+          "methods": [
+            {
+              "name": "getCharges",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "getBalance",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "setBalance",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Basic_Contract": {
+          "attributes": [
+            {
+              "name": "number",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "balance",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Client": {
+          "attributes": [
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Option": {
+          "attributes": [
+            {
+              "name": "monthly_charge",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Data": {
+          "attributes": [
+            {
+              "name": "MB",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "SMS": {
+          "attributes": [
+            {
+              "name": "quantity",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Minute": {
+          "attributes": [
+            {
+              "name": "quantity",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Double_Transfer": {
+          "attributes": [],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "generalization",
+          "source": "Basic_Contract",
+          "target": "Contract",
+          "endpoints": [
+            "Basic_Contract",
+            "Contract"
+          ],
+          "raw": "generalization(Basic_Contract - Contract)"
+        },
+        {
+          "type": "association",
+          "source": "Contract",
+          "target": "Client",
+          "endpoints": [
+            "Contract",
+            "Client"
+          ],
+          "raw": "association(Contract - Client)"
+        },
+        {
+          "type": "association",
+          "source": "Contract",
+          "target": "Option",
+          "endpoints": [
+            "Contract",
+            "Option"
+          ],
+          "raw": "association(Contract - Option)"
+        },
+        {
+          "type": "generalization",
+          "source": "Data",
+          "target": "Option",
+          "endpoints": [
+            "Data",
+            "Option"
+          ],
+          "raw": "generalization(Data - Option)"
+        },
+        {
+          "type": "generalization",
+          "source": "SMS",
+          "target": "Option",
+          "endpoints": [
+            "SMS",
+            "Option"
+          ],
+          "raw": "generalization(SMS - Option)"
+        },
+        {
+          "type": "generalization",
+          "source": "Minute",
+          "target": "Option",
+          "endpoints": [
+            "Minute",
+            "Option"
+          ],
+          "raw": "generalization(Minute - Option)"
+        },
+        {
+          "type": "generalization",
+          "source": "Double_Transfer",
+          "target": "Option",
+          "endpoints": [
+            "Double_Transfer",
+            "Option"
+          ],
+          "raw": "generalization(Double_Transfer - Option)"
+        }
+      ],
+      "n_classes": 8,
+      "n_attributes": 8,
+      "n_methods": 3,
+      "n_relationships": 7
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX18",
+    "title": "Library System",
+    "text": "The exercise id to design a class structure for a library system. It should fulfil those requirements:\n\n- There are two type of users – under-aged and adults.\n\n- Under-aged users are identified with usage of their full name and student card.\n\n- Adult users are identified with usage of their full name and ID card.\n\n- The library contains books.\n\n- There is basic information about every book (title, author, etc).\n\n- The user can borrow at most 4 books at the same time.\n\n- There is a history of previously borrowed books for every user (along with all the dates).",
+    "difficulty": 2,
+    "difficulty_label": "Easy",
+    "difficulty_avg_ed": 1.667,
+    "gold_counts": {
+      "classes": 6,
+      "attributes_plus_operations": 10,
+      "associations": 6
+    },
+    "gold_standard": {
+      "classes": {
+        "Adult": {
+          "attributes": [
+            {
+              "name": "idcard",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "UnderAged": {
+          "attributes": [
+            {
+              "name": "studentcard",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "User": {
+          "attributes": [
+            {
+              "name": "firstname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "lastname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "borrow",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "return",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "History": {
+          "attributes": [
+            {
+              "name": "Books",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "List<Book>"
+            },
+            {
+              "name": "date",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "List<date>"
+            }
+          ],
+          "methods": []
+        },
+        "Book": {
+          "attributes": [
+            {
+              "name": "title",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "author",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Library": {
+          "attributes": [
+            {
+              "name": "Books",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "list<Book>"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "generalization",
+          "source": "Adult",
+          "target": "User",
+          "endpoints": [
+            "Adult",
+            "User"
+          ],
+          "raw": "generalization(Adult - User)"
+        },
+        {
+          "type": "generalization",
+          "source": "UnderAged",
+          "target": "User",
+          "endpoints": [
+            "UnderAged",
+            "User"
+          ],
+          "raw": "generalization(UnderAged - User)"
+        },
+        {
+          "type": "composition",
+          "source": "History",
+          "target": "User",
+          "endpoints": [
+            "History",
+            "User"
+          ],
+          "raw": "composition(History - User)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Book",
+          "target": "History",
+          "endpoints": [
+            "Book",
+            "History"
+          ],
+          "raw": "aggregation(Book - History)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Book",
+          "target": "Library",
+          "endpoints": [
+            "Book",
+            "Library"
+          ],
+          "raw": "aggregation(Book - Library)"
+        },
+        {
+          "type": "association",
+          "source": "User",
+          "target": "Book",
+          "endpoints": [
+            "User",
+            "Book"
+          ],
+          "raw": "association(User - Book)"
+        }
+      ],
+      "n_classes": 6,
+      "n_attributes": 9,
+      "n_methods": 2,
+      "n_relationships": 6
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX19",
+    "title": "MyDoctor",
+    "text": "The **MyDoctor** application aims to be a management tool for the appointments of a doctor.\n\nA hospital has multiple offices.\n\nThe users of the application can be doctors and patients.\n\nThe doctors can apply to practice in offices and create a schedule for an office. The schedules in different offices can’t overlay.\n\n📝 *Example:*\n*Doctor Ana is available in Office 4 on the 4th of September during 1 PM - 5PM.*\n*Doctor Ana can’t practice in Office 5 on the 4th of September during 3PM - 8 PM, but she can practice in Office 5 on the 4th of September during 5:30PM - 8 PM.*\n\nThe patients can see the existing doctors in the system, the schedule of the offices and can book appointments for specific doctors and for specific schedules. The appointments can be of 3 types:\n\n- Blood Test - 15 mins\n\n- Consultation - 30 mins\n\n- Surgery - 60 mins\n\nThe booking of an appointment will not be possible if another appointment is already booked at the same time frame. An email is sent to the patient with the confirmation of the appointment.\n\n📝 *Example:*\n***Action 1****: User Mike will create a blood test booking for Doctor Ana for the 4th of September starting with 15:30 PM → Possible*\n***Action 2****: User Mike will create an intervention booking for Doctor Ana for the 4th of September starting with 15:00 PM → Not Possible*\n***Action 3****: User Mike will create an intervention booking for Doctor Ana for the 4th of September starting with 16:00 PM → Possible*",
+    "difficulty": 4,
+    "difficulty_label": "Hard",
+    "difficulty_avg_ed": 4,
+    "gold_counts": {
+      "classes": 9,
+      "attributes_plus_operations": 20,
+      "associations": 9
+    },
+    "gold_standard": {
+      "classes": {
+        "User": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "FirstName",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "LastName",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "login",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "logout",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Doctor": {
+          "attributes": [
+            {
+              "name": "Field",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "Apply",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "CreateSchedule",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "CheckOfficeAvailability",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Patient": {
+          "attributes": [
+            {
+              "name": "Age",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "Address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": [
+            {
+              "name": "SeeExistingDoctors",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "SeeSchedules",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            },
+            {
+              "name": "CreateAppointment",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "Office": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "Name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Schedule": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "StartDate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "EndDate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": []
+        },
+        "Appointment": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "Duration",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            },
+            {
+              "name": "StartDate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            },
+            {
+              "name": "EndDate",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "Date"
+            }
+          ],
+          "methods": [
+            {
+              "name": "SendEmail",
+              "visibility": "public",
+              "static": false,
+              "kind": "method",
+              "return_type": null,
+              "params": []
+            }
+          ]
+        },
+        "BloodTest": {
+          "attributes": [],
+          "methods": []
+        },
+        "Consultation": {
+          "attributes": [],
+          "methods": []
+        },
+        "Surgery": {
+          "attributes": [],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "generalization",
+          "source": "Doctor",
+          "target": "User",
+          "endpoints": [
+            "Doctor",
+            "User"
+          ],
+          "raw": "generalization(Doctor - User)"
+        },
+        {
+          "type": "generalization",
+          "source": "Patient",
+          "target": "User",
+          "endpoints": [
+            "Patient",
+            "User"
+          ],
+          "raw": "generalization(Patient - User)"
+        },
+        {
+          "type": "association",
+          "source": "Doctor",
+          "target": "Patient",
+          "endpoints": [
+            "Doctor",
+            "Patient"
+          ],
+          "raw": "association(Doctor - Patient)"
+        },
+        {
+          "type": "association",
+          "source": "Doctor",
+          "target": "Office",
+          "endpoints": [
+            "Doctor",
+            "Office"
+          ],
+          "raw": "association(Doctor - Office)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Doctor",
+          "target": "Schedule",
+          "endpoints": [
+            "Doctor",
+            "Schedule"
+          ],
+          "raw": "aggregation(Doctor - Schedule)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Office",
+          "target": "Schedule",
+          "endpoints": [
+            "Office",
+            "Schedule"
+          ],
+          "raw": "aggregation(Office - Schedule)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Schedule",
+          "target": "Appointment",
+          "endpoints": [
+            "Schedule",
+            "Appointment"
+          ],
+          "raw": "aggregation(Schedule - Appointment)"
+        },
+        {
+          "type": "aggregation",
+          "source": "Patient",
+          "target": "Appointment",
+          "endpoints": [
+            "Patient",
+            "Appointment"
+          ],
+          "raw": "aggregation(Patient - Appointment)"
+        },
+        {
+          "type": "generalization",
+          "source": "BloodTest",
+          "target": "Appointment",
+          "endpoints": [
+            "BloodTest",
+            "Appointment"
+          ],
+          "raw": "generalization(BloodTest - Appointment)"
+        },
+        {
+          "type": "generalization",
+          "source": "Consultation",
+          "target": "Appointment",
+          "endpoints": [
+            "Consultation",
+            "Appointment"
+          ],
+          "raw": "generalization(Consultation - Appointment)"
+        },
+        {
+          "type": "generalization",
+          "source": "Surgery",
+          "target": "Appointment",
+          "endpoints": [
+            "Surgery",
+            "Appointment"
+          ],
+          "raw": "generalization(Surgery - Appointment)"
+        }
+      ],
+      "n_classes": 9,
+      "n_attributes": 15,
+      "n_methods": 9,
+      "n_relationships": 11
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  },
+  {
+    "id": "EX20",
+    "title": "Online Shopping",
+    "text": "Each customer has unique id and is linked to exactly one account. Account owns shopping cart and orders. Customer could register as a web user to be able to buy items online. Customer is not required to be a web user because purchases could also be made by phone or by ordering from catalogues. Web user has login name which also serves as unique id. Web user could be in several states - new, active, temporary blocked, or banned, and be linked to a shopping cart. Shopping cart belongs to account. \n\nAccount owns customer orders. Customer may have no orders. Customer orders are sorted and unique. Each order could refer to several payments, possibly none. Every payment has unique id and is related to exactly one account.\n\nEach order has current order status. Both order and shopping cart have line items linked to a specific product. Each line item is related to exactly one product. A product could be associated to many line items or no item at all.",
+    "difficulty": 5,
+    "difficulty_label": "Very Hard",
+    "difficulty_avg_ed": 4.667,
+    "gold_counts": {
+      "classes": 10,
+      "attributes_plus_operations": 28,
+      "associations": 10
+    },
+    "gold_standard": {
+      "classes": {
+        "Order_Status": {
+          "attributes": [
+            {
+              "name": "STATUS",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Product": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "name",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Payment": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "amount",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            }
+          ],
+          "methods": []
+        },
+        "Order": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "status",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Line Item": {
+          "attributes": [
+            {
+              "name": "price",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "float"
+            },
+            {
+              "name": "quantity",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "int"
+            }
+          ],
+          "methods": []
+        },
+        "Customer": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "phone",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "email",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "address",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Account": {
+          "attributes": [
+            {
+              "name": "id",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "Shopping_Cart": {
+          "attributes": [],
+          "methods": []
+        },
+        "Web_User": {
+          "attributes": [
+            {
+              "name": "loginname",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            },
+            {
+              "name": "state",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        },
+        "User_state": {
+          "attributes": [
+            {
+              "name": "STATE",
+              "visibility": "private",
+              "static": false,
+              "kind": "attribute",
+              "type": "String"
+            }
+          ],
+          "methods": []
+        }
+      },
+      "relationships": [
+        {
+          "type": "dependency",
+          "source": "Order_Status",
+          "target": "Order",
+          "endpoints": [
+            "Order_Status",
+            "Order"
+          ],
+          "raw": "dependency(Order_Status - Order)"
+        },
+        {
+          "type": "dependency",
+          "source": "User_state",
+          "target": "Web_User",
+          "endpoints": [
+            "User_state",
+            "Web_User"
+          ],
+          "raw": "dependency(User_state - Web_User)"
+        },
+        {
+          "type": "association",
+          "source": "Product",
+          "target": "Line Item",
+          "endpoints": [
+            "Product",
+            "Line Item"
+          ],
+          "raw": "association(Product - Line Item)"
+        },
+        {
+          "type": "association",
+          "source": "Order",
+          "target": "Line Item",
+          "endpoints": [
+            "Order",
+            "Line Item"
+          ],
+          "raw": "association(Order - Line Item)"
+        },
+        {
+          "type": "composition",
+          "source": "Order",
+          "target": "Account",
+          "endpoints": [
+            "Order",
+            "Account"
+          ],
+          "raw": "composition(Order - Account)"
+        },
+        {
+          "type": "association",
+          "source": "Payment",
+          "target": "Account",
+          "endpoints": [
+            "Payment",
+            "Account"
+          ],
+          "raw": "association(Payment - Account)"
+        },
+        {
+          "type": "composition",
+          "source": "Customer",
+          "target": "Account",
+          "endpoints": [
+            "Customer",
+            "Account"
+          ],
+          "raw": "composition(Customer - Account)"
+        },
+        {
+          "type": "association",
+          "source": "Customer",
+          "target": "Web_User",
+          "endpoints": [
+            "Customer",
+            "Web_User"
+          ],
+          "raw": "association(Customer - Web_User)"
+        },
+        {
+          "type": "association",
+          "source": "Web_User",
+          "target": "Shopping_Cart",
+          "endpoints": [
+            "Web_User",
+            "Shopping_Cart"
+          ],
+          "raw": "association(Web_User - Shopping_Cart)"
+        },
+        {
+          "type": "composition",
+          "source": "Shopping_Cart",
+          "target": "Account",
+          "endpoints": [
+            "Shopping_Cart",
+            "Account"
+          ],
+          "raw": "composition(Shopping_Cart - Account)"
+        },
+        {
+          "type": "association",
+          "source": "Shopping_Cart",
+          "target": "Line Item",
+          "endpoints": [
+            "Shopping_Cart",
+            "Line Item"
+          ],
+          "raw": "association(Shopping_Cart - Line Item)"
+        }
+      ],
+      "n_classes": 10,
+      "n_attributes": 17,
+      "n_methods": 0,
+      "n_relationships": 11
+    },
+    "source": "De Bari (2024) — Exercises.docx + Analysis.xlsx",
+    "gold_source": "De Bari visual diagrams (manual transcription)"
+  }
+]

@@ -1,0 +1,18 @@
+# --- API clients (Φάση 2) ---
+openai
+anthropic
+google-generativeai
+python-dotenv
+
+# --- Συντακτική επικύρωση (Φάση 3) ---
+plantweb
+
+# --- Σημασιολογική αντιστοίχιση (Φάση 4) ---
+sentence-transformers
+rapidfuzz
+
+# --- Στατιστική & γραφήματα (Φάση 5) ---
+scipy
+numpy
+pandas
+matplotlib
